@@ -1,0 +1,14 @@
+@import "tailwindcss" source("../../../");
+@source "../../../resources/views";
+@source "../js";
+
+html { scroll-behavior: smooth; }
+html.text-lg-mode { font-size: 118%; }
+body.high-contrast { background-color: #09090b !important; color: #fafafa !important; }
+body.high-contrast section,
+body.high-contrast .bg-white,
+body.high-contrast .bg-slate-50,
+body.high-contrast .bg-emerald-50 { background-color: #18181b !important; color: #fafafa !important; border-color: #facc15 !important; }
+body.high-contrast h1, body.high-contrast h2, body.high-contrast h3, body.high-contrast p, body.high-contrast span, body.high-contrast td, body.high-contrast th { color: #fafafa !important; }
+body.high-contrast a { color: #facc15 !important; }
+.leaflet-container { z-index: 10 !important; }

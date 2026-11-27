@@ -1,0 +1,35 @@
+<?php
+use App\Core\Security;
+?>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title><?= Security::e($pageTitle ?? 'EcoQuest Desa Marga Mulya') ?></title>
+    <link rel="icon" href="/assets/img/logo-desa.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+    <?php require dirname(__DIR__) . '/components/accessibility_bar.php'; ?>
+    <?php require dirname(__DIR__) . '/components/navbar.php'; ?>
+
+    <main class="relative flex-1 w-full">
+        <?= $content ?>
+    </main>
+
+    <?php require dirname(__DIR__) . '/components/footer.php'; ?>
+    <?php require dirname(__DIR__) . '/components/chatbot_widget.php'; ?>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/assets/js/main.js"></script>
+    <script src="/assets/js/input-clear.js"></script>
+    <script src="/assets/js/motion-bg.js"></script>
+    <script src="/assets/js/charts.js"></script>
+    <script src="/assets/js/map.js"></script>
+    <script src="/assets/js/chatbot.js"></script>
+</body>
+</html>

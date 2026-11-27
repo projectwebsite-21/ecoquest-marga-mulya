@@ -1,0 +1,44 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "nama_jalan": "Jl. Raya Tanjung Kait – Ketapang (Poros Pesisir)",
+        "jenis_permukaan": "Beton / Aspal",
+        "kondisi": "Baik",
+        "panjang_km": 4.2
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[106.5148, -6.0358], [106.5180, -6.0332], [106.5248, -6.0315], [106.5290, -6.0268], [106.5335, -6.0255]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nama_jalan": "Jl. Raya Marga Mulya – Mauk",
+        "jenis_permukaan": "Beton / Cor",
+        "kondisi": "Baik",
+        "panjang_km": 3.5
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[106.5248, -6.0315], [106.5268, -6.0358], [106.5317, -6.0364], [106.5233, -6.0430], [106.5175, -6.0505], [106.5122, -6.0582]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nama_jalan": "Jl. Lingkungan Kampung Bebulak",
+        "jenis_permukaan": "Sirtu / Beton Sebagian",
+        "kondisi": "Rusak Ringan",
+        "panjang_km": 2.4
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[106.5233, -6.0430], [106.5198, -6.0405], [106.5174, -6.0394]]
+      }
+    }
+  ]
+}
