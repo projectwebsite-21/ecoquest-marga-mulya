@@ -25,18 +25,18 @@ html.text-lg-mode { font-size: 112%; }
 .leaflet-container { z-index: 10 !important; }
 
 /* =====================================================
-   MODE KONTRAS TINGGI / GELAP
+   MODE KONTRAS TINGGI / GELAP (#1A2238 & #2B2D31)
    ===================================================== */
 body.high-contrast,
 body.high-contrast main {
-    background-color: #09090b !important;
+    background-color: #1A2238 !important;
     color: #ffffff !important;
 }
 body.high-contrast section,
 body.high-contrast footer {
     background-image: none !important;
-    background-color: #09090b !important;
-    border-color: #71717a !important;
+    background-color: #1A2238 !important;
+    border-color: #475569 !important;
 }
 body.high-contrast header,
 body.high-contrast aside,
@@ -53,12 +53,12 @@ body.high-contrast .bg-slate-900,
 body.high-contrast .bg-emerald-50,
 body.high-contrast .bg-emerald-950 {
     background-image: none !important;
-    background-color: #18181b !important;
-    border-color: #a1a1aa !important;
+    background-color: #2B2D31 !important;
+    border-color: #64748b !important;
 }
 body.high-contrast .bg-emerald-900 {
     background-image: none !important;
-    background-color: #18181b !important;
+    background-color: #2B2D31 !important;
     border: 2px solid #facc15 !important;
 }
 body.high-contrast :is(h1, h2, h3, h4, h5, h6, p, span, div, li, label, strong, small, code) {
@@ -67,7 +67,7 @@ body.high-contrast :is(h1, h2, h3, h4, h5, h6, p, span, div, li, label, strong, 
 body.high-contrast [class*="text-slate-400"],
 body.high-contrast [class*="text-slate-500"],
 body.high-contrast [class*="text-slate-600"] {
-    color: #e4e4e7 !important;
+    color: #e2e8f0 !important;
 }
 body.high-contrast a:not(.bg-amber-400):not(.bg-emerald-600):not(.bg-emerald-700):not(.bg-emerald-900):not(.bg-slate-800):not(.bg-white) {
     color: #fde047 !important;
@@ -78,37 +78,37 @@ body.high-contrast #mobile-menu a:not(.bg-emerald-600) {
 }
 body.high-contrast header nav a:not(.bg-emerald-600):hover,
 body.high-contrast #mobile-menu a:not(.bg-emerald-600):hover {
-    background-color: #27272a !important;
+    background-color: #1A2238 !important;
     color: #fde047 !important;
 }
 body.high-contrast table {
-    background-color: #18181b !important;
-    border: 1.5px solid #a1a1aa !important;
+    background-color: #2B2D31 !important;
+    border: 1.5px solid #64748b !important;
 }
 body.high-contrast thead,
 body.high-contrast thead tr,
 body.high-contrast thead th {
-    background-color: #27272a !important;
+    background-color: #1A2238 !important;
     color: #fde047 !important;
     border-bottom: 2px solid #facc15 !important;
 }
 body.high-contrast tbody td {
     color: #ffffff !important;
-    border-bottom: 1px solid #52525b !important;
+    border-bottom: 1px solid #475569 !important;
 }
 body.high-contrast tbody tr:nth-child(even) td {
-    background-color: #121216 !important;
+    background-color: #23262d !important;
 }
 body.high-contrast tbody td[class*="text-emerald-"] {
     color: #6ee7b7 !important;
 }
 body.high-contrast :is(a, button)[class*="bg-amber-"] {
     background-color: #facc15 !important;
-    color: #09090b !important;
+    color: #1A2238 !important;
     border: 2px solid #fef08a !important;
 }
 body.high-contrast :is(a, button)[class*="bg-amber-"] * {
-    color: #09090b !important;
+    color: #1A2238 !important;
 }
 body.high-contrast :is(a, button)[class*="bg-emerald-600"],
 body.high-contrast :is(a, button)[class*="bg-emerald-700"],
@@ -119,7 +119,7 @@ body.high-contrast :is(a, button)[class*="bg-slate-800"] {
     border: 1.5px solid #facc15 !important;
 }
 body.high-contrast :is(a, button).bg-white {
-    background-color: #18181b !important;
+    background-color: #2B2D31 !important;
     color: #fde047 !important;
     border: 1.5px solid #facc15 !important;
 }
@@ -128,17 +128,17 @@ body.high-contrast span[class*="bg-amber-100"],
 body.high-contrast span[class*="bg-purple-100"],
 body.high-contrast span[class*="bg-emerald-100"],
 body.high-contrast span[class*="bg-slate-100"] {
-    background-color: #27272a !important;
+    background-color: #1A2238 !important;
     color: #fde047 !important;
     border: 1px solid #fde047 !important;
 }
 body.high-contrast :is(input, select, textarea) {
-    background-color: #09090b !important;
+    background-color: #1A2238 !important;
     color: #ffffff !important;
     border: 1.5px solid #facc15 !important;
 }
 body.high-contrast :is(input, textarea)::placeholder {
-    color: #d4d4d8 !important;
+    color: #cbd5e1 !important;
 }
 body.high-contrast canvas {
     background-color: #ffffff !important;
@@ -154,7 +154,6 @@ body.high-contrast .leaflet-legend * {
     background-color: #ffffff !important;
     color: #18181b !important;
 }
-
 /* =====================================================
    TOMBOL FILTER INSTAN & TRANSISI KARTU (.t-resize)
    ===================================================== */
@@ -316,7 +315,7 @@ body.high-contrast .home-filter-btn.is-active {
         width var(--tt-move-dur) var(--tt-move-ease);
 }
 .t-tt-text { white-space: nowrap; flex-shrink: 0; }
-body.high-contrast .t-tt { background: #27272a !important; border: 1px solid #facc15 !important; }
+body.high-contrast .t-tt { background: #2B2D31 !important; border: 1px solid #facc15 !important; }
 body.high-contrast .t-tt-text { color: #fde047 !important; }
 
 /* =====================================================
@@ -383,12 +382,12 @@ body.high-contrast .t-tt-text { color: #fde047 !important; }
 }
 .t-clear.has-value:not(.is-clearing) .t-clear-btn { opacity: 1; pointer-events: auto; transform: translateY(-50%) scale(1); }
 .t-clear-btn:hover { background: #cbd5e1; color: #0f172a; }
-body.high-contrast .t-clear { background-color: #09090b !important; border: 1.5px solid #facc15 !important; }
+body.high-contrast .t-clear { background-color: #1A2238 !important; border: 1.5px solid #facc15 !important; }
 body.high-contrast .t-clear > input { background: transparent !important; border: 0 !important; color: #ffffff !important; }
 body.high-contrast .t-clear-mirror { color: #ffffff !important; }
 body.high-contrast .t-clear-placeholder { color: #a1a1aa !important; }
 body.high-contrast .t-clear-glow { mix-blend-mode: screen; }
-body.high-contrast .t-clear-btn { background: #27272a !important; color: #facc15 !important; border: 1px solid #facc15 !important; }
+body.high-contrast .t-clear-btn { background: #2B2D31 !important; color: #facc15 !important; border: 1px solid #facc15 !important; }
 
 /* =====================================================
    HERO VIDEO (MODE TERANG) + MOTION GRADIENT (MODE GELAP)
@@ -400,9 +399,9 @@ body.high-contrast .t-clear-btn { background: #27272a !important; color: #facc15
 body.high-contrast #hero-video-bg { display: none !important; }
 body.high-contrast #hero-motion-bg { display: block !important; filter: brightness(0.78) contrast(1.15); }
 body.high-contrast .hero-motion-scrim { display: block !important; z-index: 2; background-color: rgba(9, 9, 11, 0.45) !important; }
-body.high-contrast main > section:first-of-type { background-color: #09090b !important; padding: 1.5rem 1rem !important; }
+body.high-contrast main > section:first-of-type { background-color: #1A2238 !important; padding: 1.5rem 1rem !important; }
 body.high-contrast main > section:first-of-type > div.relative.z-10 {
-    background-color: rgba(12, 12, 16, 0.50) !important;
+    background-color: rgba(26, 34, 56, 0.68) !important;
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border: 2px solid #facc15 !important;
@@ -410,8 +409,8 @@ body.high-contrast main > section:first-of-type > div.relative.z-10 {
     padding: 2rem 1.5rem !important;
     box-shadow: 0 0 28px rgba(250, 204, 21, 0.16) !important;
 }
-body.high-contrast .hero-glass-frame { background-color: rgba(9, 9, 11, 0.65) !important; border: 1.5px solid #facc15 !important; }
-body.high-contrast .hero-glass-frame .grid > div { background-color: rgba(24, 24, 27, 0.78) !important; border: 1.5px solid #e4e4e7 !important; }
+body.high-contrast .hero-glass-frame { background-color: rgba(43, 45, 49, 0.78) !important; border: 1.5px solid #facc15 !important; }
+body.high-contrast .hero-glass-frame .grid > div { background-color: rgba(26, 34, 56, 0.85) !important; border: 1.5px solid #e4e4e7 !important; }
 
 /* =====================================================
    LANDING BOARD SLIDER & PETA SATELIT & CHATBOT TIMO
