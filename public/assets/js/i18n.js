@@ -21,6 +21,26 @@ document.addEventListener('DOMContentLoaded', () => {
         'Kecamatan Mauk, Kabupaten Tangerang, Banten': 'Mauk District, Tangerang Regency, Banten',
         'Portal Resmi Kecamatan Mauk • Kabupaten Tangerang': 'Official Portal of Mauk District • Tangerang Regency',
 
+        // Kategori huruf kecil dari database (ditampilkan uppercase oleh CSS)
+        'kegiatan': 'activity',
+        'kegiatan rutin': 'routine activity',
+        'organisasi': 'organization',
+        'berita': 'news',
+        'umkm': 'msme',
+        'lingkungan': 'environment',
+        'wisata': 'tourism',
+        'infrastruktur': 'infrastructure',
+        'budaya': 'culture',
+        'pemerintahan': 'governance',
+        'keamanan': 'security',
+        'ibadah': 'worship',
+        'pendidikan': 'education',
+        'kesehatan': 'health',
+        'ekonomi': 'economy',
+        'baru': 'new',
+        'diproses': 'in progress',
+        'selesai': 'completed',
+
         // Hero & Beranda
         'Selamat Datang di Website Resmi': 'Welcome to the Official Website of',
         'Pesisir Asri, Ekonomi Mandiri, Informasi Transparan': 'Scenic Coast, Independent Economy, Transparent Information',
@@ -244,12 +264,47 @@ document.addEventListener('DOMContentLoaded', () => {
         'Jalan Aspal': 'Asphalt Roads',
         'Jalan Sirtu / Makadam': 'Gravel / Macadam Roads',
         'Jalan Tanah': 'Dirt Roads',
+
+        // Tabel Fasilitas Publik
+        'Kantor Pemerintahan': 'Government Office',
+        'Kantor Pemerintah Desa Marga Mulya': 'Desa Marga Mulya Government Office',
+        'Balai Desa': 'Village Hall',
+        'Balai Serbaguna Marga Mulya': 'Marga Mulya Multipurpose Hall',
+        'Pos Polisi': 'Police Post',
+        'Pos Polsubsektor Pesisir Mauk': 'Mauk Coastal Sub-Sector Police Post',
+        'Pos Kamling': 'Neighborhood Watch Post',
+        'Pos Ronda / Kamling Tersebar (25 RT)': 'Community Security Posts (25 RTs)',
+        'Masjid': 'Mosque',
+        'Masjid Jami Al-Muttaqin & Masjid Desa': 'Al-Muttaqin Grand Mosque & Village Mosques',
+        'Mushola': 'Prayer Room',
+        'Mushola Tingkat RT/RW': 'Neighborhood Prayer Rooms (RT/RW)',
+        'Gereja / Rumah Ibadah Lain': 'Church / Other Worship House',
+        'Rumah Doa Masyarakat Sekitar': 'Local Community Prayer House',
+        'SDN Marga Mulya I, II, III & MI Swasta': 'Public Elementary Schools I-III & Private MI',
+        'SMPN & MTs Swasta Marga Mulya': 'Public Junior High & Private MTs Marga Mulya',
+        'SMK Kelautan & Perikanan Marga Mulya': 'Marga Mulya Maritime & Fisheries Vocational School',
+        'Puskesmas Pembantu': 'Auxiliary Health Center',
+        'Pustu Desa Marga Mulya': 'Desa Marga Mulya Auxiliary Health Center',
+        'Posyandu Melati 1 s.d. 6': 'Posyandu Melati Posts 1 to 6',
+        'Praktik Dokter / Bidan': 'Doctor / Midwife Practice',
+        'Praktik Bidan Desa & Klinik Pratama': 'Village Midwife & Primary Clinic',
+        'Apotek': 'Pharmacy',
+        'Apotek Rakyat & Toko Obat Desa': 'Community Pharmacy & Village Drugstore',
+        'Pasar Tradisional': 'Traditional Market',
+        'Pasar Pagi Marga Mulya': 'Marga Mulya Morning Market',
+        'Pasar Tanpa Bangunan': 'Open-Air Market',
+        'Tempat Pelelangan Ikan (TPI) Pesisir': 'Coastal Fish Auction Market (TPI)',
+        'Koperasi / KUD': 'Cooperative / KUD',
+        'Koperasi Nelayan & KUD Mulya Sejahtera': 'Fishermen Cooperative & Mulya Sejahtera KUD',
+        '32 Ruang Kelas': '32 Classrooms',
+        '16 Ruang Kelas': '16 Classrooms',
+        '12 Ruang Kelas': '12 Classrooms',
         'Baik': 'Good',
         'Aktif Bulanan': 'Active Monthly',
         'Aktif Pagi': 'Active Morning',
         'Aktif Swadaya': 'Community Active',
 
-        // Potensi, Kegiatan, Galeri, Kontak
+        // Potensi Wisata, Budaya, UMKM (Judul, Deskripsi, Lokasi)
         'Wisata Pesisir, Budaya & Etalase UMKM': 'Coastal Tourism, Culture & MSME Showcase',
         'Pilih tab di bawah untuk memfilter kategori Wisata, UMKM, atau Budaya Desa Marga Mulya.': 'Select a tab below to filter Tourism, MSMEs, or Culture of Desa Marga Mulya.',
         'Cari': 'Search',
@@ -260,12 +315,56 @@ document.addEventListener('DOMContentLoaded', () => {
         '3. Budaya & Kesenian Tradisional (Data J)': '3. Traditional Culture & Arts (Data J)',
         'Warisan tradisi pesisir dan kelompok seni masyarakat yang tetap lestari.': 'Preserved coastal heritage traditions and community performing arts.',
         'Peta Lokasi Wisata, Budaya & Sentra UMKM': 'Map of Tourism, Culture & MSME Centers',
+        'Pantai Pasir Putih Madhato': 'Madhato White Sand Beach',
+        'Destinasi wisata pantai pesisir unggulan Desa Marga Mulya yang menawarkan panorama matahari terbenam, area bersantai keluarga, serta kuliner hasil laut segar dari nelayan setempat.': 'A premier coastal beach destination in Desa Marga Mulya offering sunset views, family relaxation areas, and fresh seafood from local fishermen.',
+        'Pesisir Utara Desa Marga Mulya, Mauk': 'North Coast of Desa Marga Mulya, Mauk',
+        'Ekowisata Hutan Mangrove Marga Mulya': 'Marga Mulya Mangrove Forest Ecotourism',
+        'Kawasan konservasi mangrove sekaligus edukasi lingkungan pesisir untuk menahan abrasi pantai, dilengkapi jalur tracking kayu dan spot penanaman bibit bakau bersama komunitas.': 'A mangrove conservation and coastal environmental education area to prevent beach abrasion, featuring wooden boardwalks and community planting spots.',
+        'Blok Pesisir Timur, Desa Marga Mulya': 'East Coast Block, Desa Marga Mulya',
+        'Wisata Pemancingan & Kuliner Tambak': 'Pond Fishing & Culinary Tourism',
+        'Area pemancingan keluarga berbasis tambak bandeng dan udang warga dengan saung makan tradisional di tepi tambak.': 'A family fishing area set around local milkfish and shrimp ponds with traditional waterside dining huts.',
+        'Kampung Bebulak, Desa Marga Mulya': 'Kampung Bebulak, Desa Marga Mulya',
+        'Wisata Pedesaan Kampung Bebulak': 'Kampung Bebulak Rural Tourism',
+        'Kawasan pedesaan asri dan tenang di Desa Marga Mulya yang dikelilingi hamparan sawah, kebun kelapa, dan jalan setapak bernuansa klasik—terkenal juga dalam sejarah lokal sebagai lokasi syuting film laga klasik Indonesia (era Si Jampang).': 'A serene rural area in Desa Marga Mulya surrounded by rice paddies, coconut groves, and classic village lanes—also renowned locally as a filming set for classic Indonesian action movies.',
+        'Kawasan pedesaan asri dan tenang di Desa Marga Mulya yang dikelilingi hamparan sawah, kebun kelapa, dan jalan setapak bernuansa klasik—terkenal juga dalam sejarah lokal sebagai lokasi syuting film laga klasik Indonesia.': 'A serene rural area in Desa Marga Mulya surrounded by rice paddies, coconut groves, and classic village lanes—also renowned locally as a filming set for classic Indonesian action movies.',
+        'Tradisi Sedekah Laut Nelayan': 'Fishermen Sea Thanksgiving Tradition (Sedekah Laut)',
+        'Upacara syukuran tahunan masyarakat pesisir Desa Marga Mulya sebagai wujud rasa syukur atas hasil tangkapan laut dan doa keselamatan bersama.': 'An annual coastal thanksgiving ceremony in Desa Marga Mulya expressing gratitude for ocean harvests and praying for safety.',
+        'Pelabuhan Nelayan Marga Mulya': 'Marga Mulya Fishermen Harbor',
+        'Seni Rebana & Marawis Remaja Desa': 'Village Youth Rebana & Marawis Ensemble',
+        'Kelompok seni musik tradisional Islami yang aktif tampil pada hari besar keagamaan, hajatan warga, dan penyambutan tamu desa.': 'A traditional Islamic percussion group actively performing at religious holidays, community celebrations, and guest welcomes.',
+        'Balai Desa Marga Mulya': 'Desa Marga Mulya Village Hall',
+        'Sanggar Pencak Silat Tradisional': 'Traditional Pencak Silat Studio',
+        'Pelatihan bela diri tradisional bagi generasi muda desa guna melestarikan warisan budaya lokal dan kedisiplinan remaja.': 'Traditional martial arts training for village youth to preserve local cultural heritage and discipline.',
+        'Tas & Kerajinan Daur Ulang PKK': 'PKK Recycled Bags & Handicrafts',
+        'Produk tas belanja, dompet, dan tempat tisu ramah lingkungan hasil kreasi ibu-ibu PKK Desa Marga Mulya berbahan kemasan plastik daur ulang yang kuat dan estetik.': 'Eco-friendly shopping bags, wallets, and tissue holders crafted by Desa Marga Mulya PKK women from durable, aesthetic recycled plastic packaging.',
+        'Kerupuk Ikan & Udang Rebon Khas Mauk': 'Mauk Signature Fish & Rebon Shrimp Crackers',
+        'Kerupuk renyah olahan ikan segar dan udang rebon tangkapan nelayan Marga Mulya, diproses higienis tanpa bahan pengawet.': 'Crispy crackers made from fresh fish and rebon shrimp caught by Marga Mulya fishermen, hygienically processed with no preservatives.',
+        'Terasi Udang Asli Marga Mulya': 'Authentic Marga Mulya Shrimp Paste',
+        'Terasi udang rebon fermentasi alami dengan aroma khas yang menjadi bumbu andalan kuliner pesisir Tangerang.': 'Naturally fermented rebon shrimp paste with a signature aroma, a staple seasoning of coastal Tangerang cuisine.',
+        'Bandeng Presto & Ikan Asin Pesisir': 'Coastal Soft-Bone Milkfish & Salted Fish',
+        'Bandeng duri lunak bumbu kuning hasil budidaya tambak lokal, tersedia kemasan vakum tahan lama untuk oleh-oleh wisatawan.': 'Yellow-spiced soft-bone milkfish from local ponds, vacuum-packed for long-lasting tourist souvenirs.',
+
+        // Kegiatan & Organisasi
         'L. Organisasi & Kegiatan Rutin Desa': 'L. Village Organizations & Routine Activities',
         'Informasi jadwal kegiatan masyarakat, PKK, Karang Taruna, Posyandu, dan aksi pelestarian pesisir.': 'Schedules for community activities, PKK, Youth Organization, Posyandu, and coastal conservation.',
         'Semua Agenda': 'All Agendas',
         'Kegiatan Rutin': 'Routine Activities',
         'Organisasi Desa': 'Village Organizations',
         'Berita Desa': 'Village News',
+        'Aksi Tanam 500 Bibit Mangrove & Bersih Pantai': '500 Mangrove Planting & Beach Cleanup Action',
+        'Kegiatan gotong royong rutin warga bersama relawan pemuda dan mahasiswa untuk merehabilitasi sabuk hijau mangrove penahan abrasi di pesisir Pantai Madhato sekaligus pembersihan sampah pantai.': 'Routine community mutual-aid with youth and university volunteers to rehabilitate the coastal mangrove greenbelt against abrasion at Madhato Beach along with beach cleanups.',
+        'Jadwal Posyandu Balita & Lansia Melati 1-6': 'Melati 1–6 Toddler & Elderly Posyandu Schedule',
+        'Pemeriksaan tumbuh kembang balita, pemberian vitamin A, imunisasi dasar bayi, serta pemeriksaan tekanan darah dan edukasi kesehatan bagi warga lansia di 6 titik Posyandu desa.': 'Toddler growth monitoring, vitamin A supplementation, basic infant immunization, and blood pressure checks plus health education for seniors across 6 village Posyandu posts.',
+        'Pelatihan Pemasaran Digital UMKM Ibu PKK': 'PKK Women MSME Digital Marketing Training',
+        'Pertemuan rutin ibu-ibu PKK membahas inovasi produk kerajinan daur ulang plastik, standarisasi kemasan pangan, dan pengunggahan katalog produk ke portal website resmi desa.': 'Routine PKK women gathering covering recycled plastic craft innovation, food packaging standards, and uploading product catalogs to the official village website.',
+        'Rapat Koordinasi Kelompok Tani & Nelayan Mulya Jaya': 'Mulya Jaya Farmer & Fisherman Coordination Meeting',
+        'Forum musyawarah petani sawah dan pembudidaya tambak terkait jadwal pengairan, penanggulangan hama, pemantauan pasang laut, dan distribusi bantuan bibit.': 'Discussion forum for rice farmers and pond cultivators covering irrigation schedules, pest control, tide monitoring, and seed aid distribution.',
+        'Karang Taruna & Mitra Kampus': 'Youth Org & Campus Partners',
+        'Kader Posyandu & Puskesmas Pembantu': 'Posyandu Cadres & Auxiliary Health Center',
+        'Tim Penggerak PKK Desa Marga Mulya': 'Desa Marga Mulya PKK Movement Team',
+        'Gapoktan & Nelayan Mulya Jaya': 'Mulya Jaya Farmer & Fisherman Association',
+
+        // Galeri (Judul & Keterangan Lengkap)
         'Galeri Dokumentasi Desa Marga Mulya': 'Documentation Gallery of Desa Marga Mulya',
         'Dokumentasi visual potensi pesisir, kegiatan warga, produk UMKM, dan pembangunan desa.': 'Visual documentation of coastal potential, community events, MSMEs, and village infrastructure.',
         'Semua Foto': 'All Photos',
@@ -274,6 +373,23 @@ document.addEventListener('DOMContentLoaded', () => {
         'UMKM': 'MSME',
         'Budaya': 'Culture',
         'Infrastruktur': 'Infrastructure',
+        'Layanan Posyandu Balita Desa': 'Village Toddler Posyandu Service',
+        'Kegiatan rutin penimbangan balita dan penyuluhan gizi di Posyandu Melati. (Foto: Kanoman123 / Wikimedia Commons CC BY-SA 4.0)': 'Routine toddler weighing and nutrition counseling at Posyandu Melati. (Photo: Kanoman123 / Wikimedia Commons CC BY-SA 4.0)',
+        'Kegiatan rutin penimbangan balita dan penyuluhan gizi di Posyandu Melati.': 'Routine toddler weighing and nutrition counseling at Posyandu Melati.',
+        'Produk Kerajinan Daur Ulang PKK': 'PKK Recycled Handicraft Products',
+        'Karya kerajinan anyaman dan olahan lokal dari UMKM warga desa. (Foto: Abdulrohmatt / Wikimedia Commons CC BY-SA 4.0)': 'Woven handicrafts and local food creations by village MSMEs. (Photo: Abdulrohmatt / Wikimedia Commons CC BY-SA 4.0)',
+        'Berbagai hasil karya tas daur ulang dan olahan laut dari UMKM lokal warga.': 'Various recycled bags and seafood products from local village MSMEs.',
+        'Penanaman Bibit Bakau Pesisir': 'Coastal Mangrove Seedling Planting',
+        'Warga dan relawan bergotong royong menanam bibit mangrove untuk mencegah abrasi. (Foto: Irwandi / Wikimedia Commons CC BY-SA)': 'Residents and volunteers working together planting mangrove seedlings to prevent abrasion. (Photo: Irwandi / Wikimedia Commons CC BY-SA)',
+        'Warga dan relawan bergotong royong menanam bibit mangrove untuk mencegah abrasi.': 'Residents and volunteers working together planting mangrove seedlings to prevent abrasion.',
+        'Panorama Sunset Pantai Madhato': 'Madhato Beach Sunset Panorama',
+        'Suasana sore hari di pesisir Pantai Pasir Putih Madhato Desa Marga Mulya. (Foto: David Gor / Unsplash)': 'Afternoon scenery along the coast of Madhato White Sand Beach, Desa Marga Mulya. (Photo: David Gor / Unsplash)',
+        'Suasana sore hari di pesisir Pantai Pasir Putih Madhato Desa Marga Mulya.': 'Afternoon scenery along the coast of Madhato White Sand Beach, Desa Marga Mulya.',
+        'Peningkatan Jalan Cor Beton Desa': 'Village Concrete Road Upgrade',
+        'Peningkatan akses jalan desa untuk memperlancar distribusi hasil tambak dan pertanian. (Foto: Ayadi Ghaith / Unsplash)': 'Village road access upgrade to support aquaculture and agricultural distribution. (Photo: Ayadi Ghaith / Unsplash)',
+        'Pembangunan betonisasi jalan lingkungan untuk memperlancar akses hasil tambak dan pertanian.': 'Concrete neighborhood road construction to improve aquaculture and agricultural transport access.',
+
+        // Kontak & Options
         'Kontak, Aspirasi & Usulan Pembaruan Data': 'Contact, Aspirations & Data Update Proposals',
         'Hubungi Balai Desa Marga Mulya, laporkan kondisi lapangan, atau usulkan pembaruan data statistik (akan tampil setelah disetujui Admin Desa).': 'Contact Desa Marga Mulya Office, report field conditions, or propose statistical data updates (published upon Admin approval).',
         'Kantor Pemerintah Desa': 'Village Government Office',
@@ -292,8 +408,6 @@ document.addEventListener('DOMContentLoaded', () => {
         'Pilih Data yang Ingin Diperbarui': 'Select Data Item to Update',
         'Angka Baru Usulan': 'Proposed New Value',
         'Kode tiket tidak ditemukan.': 'Ticket code not found.',
-
-        // Select Options
         'Layanan Umum & Surat': 'General Services & Letters',
         'Laporan Infrastruktur / Jalan': 'Infrastructure / Road Report',
         'Usulan Pembaruan Data Statistik (Butuh ACC Admin)': 'Data Update Proposal (Requires Admin Approval)',
@@ -320,6 +434,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'Agenda & Organisasi Rutin': 'Routine Agendas & Organizations',
         'Layanan Aspirasi Warga': 'Citizen Aspiration Service',
         'Sumber Data & Atribusi Aset:': 'Data Sources & Asset Attribution:',
+        'Data Wilayah BPS & Disdukcapil Kab. Tangerang, Indeks Kemendes PDTT, Cuaca Open-Meteo API, Peta Esri & OpenStreetMap, Ikon Lucide, serta Foto CC/Gratis (Unsplash & Wikimedia Commons).': 'Regional Data from BPS & Civil Registry of Tangerang Regency, Kemendes PDTT Index, Open-Meteo Weather API, Esri & OpenStreetMap Maps, Lucide Icons, and CC/Free Photos (Unsplash & Wikimedia Commons).',
     };
 
     const tooltipEn = {
@@ -366,6 +481,11 @@ document.addEventListener('DOMContentLoaded', () => {
         [/^Undangan Komunitas$/i, 'Community Invitation'],
         [/^Mulai Rp (.+)$/i, 'From IDR $1'],
         [/^Rp (.+)$/i, 'IDR $1'],
+        [/^Setiap Minggu ke-4 \/ Bulan$/i, 'Every 4th Sunday / Month'],
+        [/^Tanggal 10 Setiap Bulan \(08\.00 WIB\)$/i, '10th of Every Month (08:00 WIB)'],
+        [/^Rutin Kamis Minggu ke-2$/i, 'Every 2nd Thursday'],
+        [/^Awal Bulan \(19\.30 WIB\)$/i, 'Start of Month (19:30 WIB)'],
+        [/^(.+)•\s*(.+)$/i, (m, a, b) => `${exactDict[a.trim()] || a.trim()} • ${exactDict[b.trim()] || b.trim()}`],
         [/^(.+):\s*$/i, (m, p1) => `${exactDict[p1 + ':'] ? exactDict[p1 + ':'] : (exactDict[p1] || p1)}: `],
         [/^([\d.,]+)\s+(Jiwa|Orang|Rumah|Pasangan|Kasus|Siswa|Guru|Lembaga|Warga Belajar|Ekor|Kelompok|Ton\/Tahun|Poin|Unit|Km|Ha|KK|%)$/i,
             (m, num, u) => `${num} ${unitDict[u] || u}`],
@@ -415,7 +535,6 @@ document.addEventListener('DOMContentLoaded', () => {
             node.nodeValue = lang === 'en' ? translateText(orig) : orig;
         });
 
-        // Tooltip menu navbar
         document.querySelectorAll('[data-tooltip]').forEach((el) => {
             const cur = el.getAttribute('data-tooltip') || '';
             if (!origTipMap.has(el) && cur) origTipMap.set(el, cur);
@@ -423,7 +542,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (orig) el.setAttribute('data-tooltip', lang === 'en' ? (tooltipEn[orig] || orig) : orig);
         });
 
-        // Placeholder input, textarea, & .t-clear-placeholder
         document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach((el) => {
             const ph = el.getAttribute('placeholder') || '';
             if (!origPhMap.has(el) && ph) origPhMap.set(el, ph);
