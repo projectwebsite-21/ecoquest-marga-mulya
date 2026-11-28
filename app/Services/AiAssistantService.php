@@ -273,4 +273,90 @@ final class AiAssistantService
             'links' => [['label' => 'Lihat Semua Agenda & Kegiatan', 'url' => '/kegiatan']],
         ];
     }
+
+    private function answerEnglish(string $question): array
+    {
+        $raw = trim($question);
+        $q = mb_strtolower($raw);
+
+        if ($q === '') {
+            return [
+                'answer' => 'Hello! I am **TIMO** (The Timor Deer), the official virtual assistant of **Desa Marga Mulya**. Ask me about village tourism, MSMEs, demographics, Kemendes index, activities, or ticket tracking.',
+                'links' => [['label' => 'View Village Profile', 'url' => '/profil-desa']],
+            ];
+        }
+
+        if (preg_match('/\b(EQ-\d{4}-[A-Z0-9]+)\b/i', $raw, $m)) {
+            $ticketCode = strtoupper($m[1]);
+            $ticket = (new MessageModel())->findByTicket($ticketCode);
+            if ($ticket) {
+                $reply = !empty($ticket['admin_reply']) ? "\n**Admin Reply:** {$ticket['admin_reply']}" : '';
+                return [
+                    'answer' => "Ticket tracking result **{$ticket['ticket_code']}**:\n• **Subject:** {$ticket['subject']}\n• **Status:** " . strtoupper($ticket['status']) . $reply,
+                    'links' => [['label' => 'Track Ticket Details', 'url' => '/#lacak-tiket?ticket=' . urlencode($ticketCode)]],
+                ];
+            }
+            return ['answer' => "Ticket **{$ticketCode}** was not found in Desa Marga Mulya records.", 'links' => [['label' => 'Open Contact Page', 'url' => '/kontak']]];
+        }
+
+        if (preg_match('/^(hello|hi|hey|halo|hai|good morning|good afternoon|who are you|timo|thanks|thank you|help)[!?. ]*$/u', $q)) {
+            return [
+                'answer' => 'Hello! I am **TIMO** (*The Timor Deer*), the official virtual assistant of **Desa Marga Mulya, Mauk District, Tangerang Regency**. How can I help you explore our village?',
+                'links' => [
+                    ['label' => 'Village Profile', 'url' => '/profil-desa'],
+                    ['label' => 'Tourism & MSME', 'url' => '/potensi-desa'],
+                    ['label' => 'Village Statistics', 'url' => '/informasi-desa'],
+                ],
+            ];
+        }
+
+        $settings = (new SettingModel())->getAllAsMap();
+        $potentials = (new PotentialModel())->published();
+        $activities = (new ActivityModel())->published(null, 6);
+        $stats = (new StatisticModel())->getGroupedByDomain();
+        $officials = (new OfficialModel())->all('desa');
+        $msgStats = (new MessageModel())->getTicketStatistics();
+
+        if (preg_match('/\b(tourism|wisata|beach|pantai|madhato|madatho|mangrove|bebulak|culture|budaya|art|film|fishing)\b/u', $q)) {
+            $items = array_filter($potentials, static fn ($p) => in_array($p['type'], ['wisata', 'budaya'], true));
+            $lines = array_map(static fn ($p) => "• **{$p['title']}** ({$p['price_info']}) — {$p['address_location']}", array_slice($items, 0, 6));
+            return ['answer' => "Featured **Tourism & Cultural Heritage** of {$settings['nama_desa']}:\n" . implode("\n", $lines), 'links' => [['label' => 'Explore Tourism & Culture', 'url' => '/potensi-desa?type=wisata']]];
+        }
+
+        if (preg_match('/\b(msme|umkm|product|produk|craft|snack|kerupuk|terasi|bandeng|pkk|recycle|shop|order)\b/u', $q)) {
+            $items = array_filter($potentials, static fn ($p) => $p['type'] === 'umkm');
+            $lines = array_map(static fn ($p) => "• **{$p['title']}** ({$p['price_info']})", array_slice($items, 0, 6));
+            return ['answer' => "Local **MSME Products** from {$settings['nama_desa']} (order directly via WhatsApp):\n" . implode("\n", $lines), 'links' => [['label' => 'Open MSME Showcase', 'url' => '/potensi-desa?type=umkm']]];
+        }
+
+        if (preg_match('/\b(population|penduduk|people|demographic|household|kk|area|luas|geography|geografis|border|batas|village|marga mulya)\b/u', $q)) {
+            $demo = $stats['kependudukan']['Demografi Dasar'] ?? [];
+            $lines = array_map(static fn ($s) => "• {$s['label']}: " . number_format((float) $s['value_number'], 0, '.', ','), $demo);
+            return ['answer' => "**{$settings['nama_desa']} Overview:**\n• Total Area: {$settings['luas_wilayah']}\n• Administration: {$settings['jumlah_rw']} RW / {$settings['jumlah_rt']} RT\n" . implode("\n", $lines), 'links' => [['label' => 'View Full Statistics', 'url' => '/informasi-desa']]];
+        }
+
+        if (preg_match('/\b(kemendes|index|indeks|status|problem|masalah|abrasion|abrasi|road|jalan|health|posyandu|education|school|sekolah)\b/u', $q)) {
+            $score = $stats['indeks_desa']['Skor Komposit Kemendes'][0]['value_number'] ?? '73.53';
+            return ['answer' => "According to **Kemendes PDTT**, {$settings['nama_desa']} holds **Advanced Village (Desa Maju)** status with an index score of **{$score}/100**. Full problem indicators and sector data are available in Village Info.", 'links' => [['label' => 'View Kemendes & Problem Stats', 'url' => '/informasi-desa']]];
+        }
+
+        if (preg_match('/\b(activity|activities|schedule|jadwal|kegiatan|event|organization|posyandu|pkk)\b/u', $q)) {
+            $lines = array_map(static fn ($a) => "• **{$a['title']}** ({$a['schedule_info']})", array_slice($activities, 0, 5));
+            return ['answer' => "Routine **Activities & Organizations** in {$settings['nama_desa']}:\n" . implode("\n", $lines), 'links' => [['label' => 'View All Activities', 'url' => '/kegiatan']]];
+        }
+
+        if (preg_match('/\b(head|kades|official|aparat|contact|kontak|address|alamat|phone|ticket|tiket|report|complaint|aspiration)\b/u', $q)) {
+            $kades = $officials[0]['name'] ?? 'Village Head';
+            return ['answer' => "**{$settings['nama_desa']}** is led by **{$kades}**.\n• Office: {$settings['alamat_kantor']}\n• Phone: {$settings['telepon_desa']}\n• Total Tickets: {$msgStats['total']} ({$msgStats['selesai']} completed).", 'links' => [['label' => 'Submit Aspiration / Contact', 'url' => '/kontak']]];
+        }
+
+        return [
+            'answer' => 'Sorry, I can only answer questions about Desa Marga Mulya.',
+            'links' => [
+                ['label' => 'Village Profile', 'url' => '/profil-desa'],
+                ['label' => 'Village Info', 'url' => '/informasi-desa'],
+                ['label' => 'Tourism & MSME', 'url' => '/potensi-desa'],
+            ],
+        ];
+    }
 }

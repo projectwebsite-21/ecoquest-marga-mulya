@@ -27,6 +27,9 @@ use App\Core\Security;
             <p class="text-sm text-slate-400">Email: <?= Security::e($settings['email_desa'] ?? '') ?></p>
         </div>
     </div>
+    <div class="border-t border-slate-800/80 bg-slate-950/40 py-3 px-4 text-center text-[11px] text-slate-400">
+        <strong>Sumber Data &amp; Atribusi Aset:</strong> Data Wilayah BPS &amp; Disdukcapil Kab. Tangerang, Indeks Kemendes PDTT, Cuaca Open-Meteo API, Peta Esri &amp; OpenStreetMap, Ikon Lucide, serta Foto CC/Gratis (Unsplash &amp; Wikimedia Commons).
+    </div>
     <div class="border-t border-slate-800 py-4 text-center text-xs text-slate-500">
         &copy; <?= date('Y') ?> <?= Security::e($settings['nama_desa'] ?? 'Desa Marga Mulya') ?> • EcoQuest IIT Challenge 2026
     </div>

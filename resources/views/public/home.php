@@ -20,7 +20,7 @@ $persenSelesai = $totalTiket > 0 ? round(($selesaiTiket / $totalTiket) * 100) : 
 <!-- 1. HERO BANNER: VIDEO (MODE TERANG) + MOTION GRADIENT (MODE GELAP) -->
 <section class="relative overflow-hidden bg-slate-950 text-white py-12 sm:py-16 lg:py-20">
     <canvas id="hero-motion-bg" aria-hidden="true"></canvas>
-    <video id="hero-video-bg" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+    <video id="hero-video-bg" autoplay muted loop playsinline preload="auto" poster="/assets/img/galeri-pantai.jpg" aria-hidden="true">
         <source src="/assets/video/hero-desa.mp4" type="video/mp4">
     </video>
     <div class="hero-motion-scrim absolute inset-0 bg-slate-950/40 pointer-events-none" aria-hidden="true"></div>

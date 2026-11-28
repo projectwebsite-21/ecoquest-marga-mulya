@@ -56,4 +56,22 @@ final class MessageController extends Controller
         }
         $this->redirect('/admin/messages');
     }
+
+    public function exportCsv(): void
+    {
+        $rows = (new MessageModel())->all();
+        header('Content-Type: text/csv; charset=utf-8');
+        header('Content-Disposition: attachment; filename="laporan-aspirasi-marga-mulya.csv"');
+        $out = fopen('php://output', 'w');
+        fwrite($out, "\xEF\xBB\xBF");
+        fputcsv($out, ['Kode Tiket', 'Tanggal', 'Pengirim', 'Kontak', 'Kategori', 'Subjek', 'Isi Pesan', 'Status', 'Persetujuan Data', 'Tanggapan Admin']);
+        foreach ($rows as $r) {
+            fputcsv($out, [
+                $r['ticket_code'], $r['created_at'], $r['sender_name'], $r['sender_contact'],
+                $r['category'], $r['subject'], $r['message'], $r['status'],
+                $r['approval_status'] ?? 'none', $r['admin_reply'] ?? ''
+            ]);
+        }
+        fclose($out);
+    }
 }

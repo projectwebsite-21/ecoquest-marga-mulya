@@ -22,6 +22,7 @@ $domains = ['semua', 'pemerintahan', 'kependudukan', 'agama', 'pendidikan', 'kes
         </form>
     </div>
 
+    <div class="flex justify-end"><a href="/admin/statistics/export" class="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow-sm">&#11015; Unduh Data Statistik (Excel/CSV)</a></div>
     <div class="flex flex-wrap gap-1.5">
         <?php foreach ($domains as $d): ?>
             <a href="/admin/statistics?domain=<?= $d ?>" class="px-3 py-1.5 rounded-full text-xs font-semibold <?= $domainFilter === $d ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-200 text-slate-700' ?>"><?= ucfirst($d) ?></a>

@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const res = await fetch('/api/chatbot', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ question: cleanQ })
+                body: JSON.stringify({ question: cleanQ, lang: localStorage.getItem('eq_lang') === 'en' ? 'en' : 'id' })
             });
             const data = await res.json();
             typingEl.remove();

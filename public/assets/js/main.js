@@ -15,10 +15,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const syncLabels = () => {
         const isDark = document.body.classList.contains('high-contrast');
         if (textBtn) {
-            textBtn.textContent = document.documentElement.classList.contains('text-lg-mode') ? 'A+ Aktif' : 'A+';
+            const isEn = localStorage.getItem('eq_lang') === 'en';
+            textBtn.textContent = document.documentElement.classList.contains('text-lg-mode') ? (isEn ? 'A+ On' : 'A+ Aktif') : 'A+';
         }
         if (contrastBtn) {
-            contrastBtn.textContent = isDark ? 'Mode Terang' : 'Kontras';
+            const isEn2 = localStorage.getItem('eq_lang') === 'en';
+            contrastBtn.textContent = isDark ? (isEn2 ? 'Light Mode' : 'Mode Terang') : (isEn2 ? 'Contrast' : 'Kontras');
         }
         const heroVideo = document.getElementById('hero-video-bg');
         if (heroVideo) {
@@ -27,6 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
+    window.addEventListener('eq:langchange', syncLabels);
     if (localStorage.getItem('eq_lg_text') === '1') document.documentElement.classList.add('text-lg-mode');
     if (localStorage.getItem('eq_contrast') === '1') document.body.classList.add('high-contrast');
     syncLabels();

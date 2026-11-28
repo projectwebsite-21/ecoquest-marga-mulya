@@ -65,4 +65,18 @@ final class StatisticController extends Controller
         }
         $this->redirect('/admin/statistics');
     }
+
+    public function exportCsv(): void
+    {
+        $rows = (new StatisticModel())->all();
+        header('Content-Type: text/csv; charset=utf-8');
+        header('Content-Disposition: attachment; filename="statistik-desa-marga-mulya.csv"');
+        $out = fopen('php://output', 'w');
+        fwrite($out, "\xEF\xBB\xBF");
+        fputcsv($out, ['Domain', 'Sub Grup', 'Label Indikator', 'Nilai', 'Satuan', 'Tahun']);
+        foreach ($rows as $r) {
+            fputcsv($out, [$r['domain'], $r['sub_group'], $r['label'], $r['value_number'], $r['unit'], $r['year']]);
+        }
+        fclose($out);
+    }
 }

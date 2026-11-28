@@ -16,8 +16,9 @@ final class ChatbotController extends Controller
         $question = is_array($payload)
             ? (string) ($payload['question'] ?? '')
             : (string) ($_POST['question'] ?? '');
+        $lang = (is_array($payload) && (($payload['lang'] ?? 'id') === 'en')) ? 'en' : 'id';
 
-        $result = (new AiAssistantService())->answer($question);
+        $result = (new AiAssistantService())->answer($question, $lang);
         $this->json($result);
     }
 }

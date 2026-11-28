@@ -1,6 +1,7 @@
 <?php
 use App\Core\Security;
 ?>
+<div class="flex justify-end mb-4"><a href="/admin/messages/export" class="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm">&#11015; Unduh Laporan Aspirasi (Excel/CSV)</a></div>
 <div class="space-y-4">
     <?php foreach ($messages as $m): ?>
         <div class="bg-white rounded-2xl border <?= $m['approval_status'] === 'pending' ? 'border-amber-400 ring-2 ring-amber-100' : 'border-slate-200' ?> p-4 sm:p-5 shadow-sm space-y-3 min-w-0">

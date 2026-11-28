@@ -699,3 +699,10 @@ body.high-contrast tbody td[class*="text-emerald-"] {
 body.high-contrast > header.navbar-scrolled {
     border-bottom-color: #00E2F2 !important;
 }
+/* Mode Cetak / Simpan PDF Rapi (Sembunyikan Navbar, Chatbot, & Tombol) */
+@media print {
+    body { background: #ffffff !important; color: #000000 !important; }
+    header, footer, #chatbot-toggle, #chatbot-box, .print\:hidden, button { display: none !important; }
+    main, section { padding: 0 !important; margin: 0 !important; opacity: 1 !important; transform: none !important; }
+    .bg-white, .bg-slate-50 { box-shadow: none !important; border-color: #cbd5e1 !important; }
+}

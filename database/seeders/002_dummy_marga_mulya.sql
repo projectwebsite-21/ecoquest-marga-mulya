@@ -159,6 +159,23 @@ INSERT INTO statistic_items (domain, sub_group, label, value_number, unit, year)
 ('infrastruktur', 'Jenis Permukaan', 'Jalan Sirtu / Makadam', 2.60, 'Km', 2026),
 ('infrastruktur', 'Jenis Permukaan', 'Jalan Tanah', 2.20, 'Km', 2026);
 
+
+-- KEMENDES PDTT (6 DIMENSI INDEKS DESA) & STATISTIK MASALAH PRIORITAS
+INSERT INTO statistic_items (domain, sub_group, label, value_number, unit, year) VALUES
+('indeks_desa', '6 Dimensi Indeks Desa', 'Tata Kelola Pemerintahan Desa (Unggul)', 84.50, '%', 2026),
+('indeks_desa', '6 Dimensi Indeks Desa', 'Dimensi Sosial & Kemasyarakatan (Unggul)', 81.20, '%', 2026),
+('indeks_desa', '6 Dimensi Indeks Desa', 'Dimensi Layanan Dasar', 74.60, '%', 2026),
+('indeks_desa', '6 Dimensi Indeks Desa', 'Dimensi Aksesibilitas Wilayah', 71.00, '%', 2026),
+('indeks_desa', '6 Dimensi Indeks Desa', 'Dimensi Ekonomi & UMKM', 68.40, '%', 2026),
+('indeks_desa', '6 Dimensi Indeks Desa', 'Dimensi Lingkungan & Ketahanan Abrasi', 61.50, '%', 2026),
+('indeks_desa', 'Skor Komposit Kemendes', 'Skor Indeks Desa Marga Mulya (Status: MAJU)', 73.53, 'Poin', 2026),
+('masalah_desa', 'Masalah Prioritas Desa', 'Jalan Desa Rusak Ringan & Berat', 4.20, 'Km', 2026),
+('masalah_desa', 'Masalah Prioritas Desa', 'Lahan Pesisir / Tambak Rawan Abrasi', 18.50, 'Ha', 2026),
+('masalah_desa', 'Masalah Prioritas Desa', 'Rumah Tangga Belum Akses Air Bersih Perpipaan', 385.00, 'KK', 2026),
+('masalah_desa', 'Masalah Prioritas Desa', 'Rumah Belum Memiliki Jamban Sehat (Septic Tank)', 365.00, 'Rumah', 2026),
+('masalah_desa', 'Masalah Prioritas Desa', 'Pencari Kerja Usia Produktif Belum Terserap', 315.00, 'Orang', 2026),
+('masalah_desa', 'Masalah Prioritas Desa', 'Hunian Non-Permanen / Prioritas Bedah Rumah', 240.00, 'Rumah', 2026);
+
 -- J, K, M. BUDAYA, WISATA & UMKM PRODUK LOKAL
 INSERT INTO potentials (type, title, slug, description, price_info, contact_wa, address_location, latitude, longitude, image_url, is_featured) VALUES
 ('wisata', 'Pantai Pasir Putih Madhato', 'pantai-pasir-putih-madhato', 'Destinasi wisata pantai pesisir unggulan Desa Marga Mulya yang menawarkan panorama matahari terbenam, area bersantai keluarga, serta kuliner hasil laut segar dari nelayan setempat.', 'Tiket Masuk Rp 10.000', '6281234567891', 'Pesisir Utara Desa Marga Mulya, Mauk', -6.0398000, 106.5165000, '/assets/img/galeri-pantai.jpg', 1),

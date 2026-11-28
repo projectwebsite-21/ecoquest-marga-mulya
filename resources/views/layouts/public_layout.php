@@ -7,6 +7,11 @@ use App\Core\Security;
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title><?= Security::e($pageTitle ?? 'EcoQuest Desa Marga Mulya') ?></title>
+        <meta name="description" content="Portal resmi informasi pemerintahan, statistik Kemendes PDTT, peta satelit, ekowisata pesisir, dan UMKM lokal Desa Marga Mulya, Kec. Mauk, Kab. Tangerang.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="<?= Security::e($pageTitle ?? 'EcoQuest Desa Marga Mulya') ?>">
+    <meta property="og:description" content="Portal Digital Resmi Desa Marga Mulya — Transparansi Data, Ekowisata Pesisir, UMKM Lokal & Layanan Aspirasi Warga.">
+    <meta property="og:image" content="/assets/img/galeri-pantai.jpg">
     <link rel="icon" href="/assets/img/logo-desa.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,6 +36,7 @@ use App\Core\Security;
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="/assets/js/main.js"></script>
     <script src="/assets/js/clock-weather.js"></script>
+    <script src="/assets/js/i18n.js"></script>
     <script src="/assets/js/input-clear.js"></script>
     <script src="/assets/js/motion-bg.js"></script>
     <script src="/assets/js/charts.js"></script>

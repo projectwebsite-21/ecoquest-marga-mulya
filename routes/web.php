@@ -96,4 +96,8 @@ return static function (Router $router): void {
     $router->post('/admin/messages/reply', [AdminMessageController::class, 'reply'], [AuthMiddleware::class, CsrfMiddleware::class]);
     $router->post('/admin/messages/approve', [AdminMessageController::class, 'approveData'], [AuthMiddleware::class, CsrfMiddleware::class]);
     $router->post('/admin/messages/reject', [AdminMessageController::class, 'rejectData'], [AuthMiddleware::class, CsrfMiddleware::class]);
+
+    $router->post('/admin/password', [DashboardController::class, 'changePassword'], [AuthMiddleware::class, CsrfMiddleware::class]);
+    $router->get('/admin/messages/export', [AdminMessageController::class, 'exportCsv'], [AuthMiddleware::class]);
+    $router->get('/admin/statistics/export', [AdminStatisticController::class, 'exportCsv'], [AuthMiddleware::class]);
 };
