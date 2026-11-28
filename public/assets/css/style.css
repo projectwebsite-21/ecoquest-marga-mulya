@@ -621,3 +621,81 @@ body.high-contrast #cw-tz-badge {
 body.high-contrast #cw-tz-badge * {
     color: #1A2238 !important;
 }
+/* =====================================================
+   AKSEN KONTRAS GELAP #00E2F2 & #1A3530 (HARMONI #1A2238 & #2B2D31)
+   ===================================================== */
+
+/* 1. #1A3530 — Permukaan Identitas Desa, Hero Stats, Aspirasi, Live Clock & Tombol Aksi */
+body.high-contrast aside,
+body.high-contrast .bg-emerald-950,
+body.high-contrast .bg-emerald-900,
+body.high-contrast .cw-clock-card,
+body.high-contrast #cw-weather-icon-wrap,
+body.high-contrast .hero-glass-frame .grid > div,
+body.high-contrast #chatbot-box > div:first-child {
+    background-color: #1A3530 !important;
+    background-image: none !important;
+}
+
+body.high-contrast :is(a, button)[class*="bg-emerald-600"],
+body.high-contrast :is(a, button)[class*="bg-emerald-700"],
+body.high-contrast .home-filter-btn.is-active,
+body.high-contrast #chatbot-toggle span {
+    background-color: #1A3530 !important;
+    color: #ffffff !important;
+    border: 1.5px solid #00E2F2 !important;
+}
+
+/* 2. #00E2F2 — Sorotan Angka Jam/Suhu, Ikon, Border Aktif, Link & Glow Hover */
+body.high-contrast #cw-clock-time,
+body.high-contrast #cw-temp,
+body.high-contrast .cw-clock-card svg,
+body.high-contrast #cw-weather-icon-wrap,
+body.high-contrast #cw-weather-icon-wrap svg,
+body.high-contrast .cw-metric-box svg {
+    color: #00E2F2 !important;
+}
+
+body.high-contrast .cw-clock-card,
+body.high-contrast .cw-weather-card {
+    border: 1.5px solid #00E2F2 !important;
+}
+
+body.high-contrast a:not(.bg-amber-400):not(.bg-emerald-600):not(.bg-emerald-700):not(.bg-emerald-900):not(.bg-slate-800):not(.bg-white):not(header nav a):not(#mobile-menu a) {
+    color: #00E2F2 !important;
+}
+
+body.high-contrast header nav a:not(.bg-emerald-600):hover,
+body.high-contrast #mobile-menu a:not(.bg-emerald-600):hover {
+    color: #00E2F2 !important;
+}
+
+body.high-contrast .t-tt {
+    border-color: #00E2F2 !important;
+}
+body.high-contrast .t-tt-text {
+    color: #00E2F2 !important;
+}
+
+body.high-contrast .t-clear:focus-within,
+body.high-contrast :is(input, select, textarea):focus {
+    border-color: #00E2F2 !important;
+    box-shadow: 0 0 0 2px rgba(0, 226, 242, 0.25) !important;
+}
+
+body.high-contrast .t-resize:hover,
+body.high-contrast .cw-card:hover {
+    border-color: #00E2F2 !important;
+    box-shadow: 0 0 20px rgba(0, 226, 242, 0.22) !important;
+}
+
+body.high-contrast span[class*="bg-sky-100"],
+body.high-contrast span[class*="bg-emerald-100"],
+body.high-contrast tbody td[class*="text-emerald-"] {
+    color: #00E2F2 !important;
+    border-color: #00E2F2 !important;
+}
+
+body.high-contrast > header.navbar-scrolled {
+    border-bottom-color: #00E2F2 !important;
+}

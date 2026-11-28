@@ -33,6 +33,7 @@ $persenSelesai = $totalTiket > 0 ? round(($selesaiTiket / $totalTiket) * 100) : 
             </span>
 
             <div>
+                <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-amber-300 mb-1.5">Selamat Datang di Website Resmi</p>
                 <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight drop-shadow-sm">
                     <?= Security::e($settings['nama_desa'] ?? 'Desa Marga Mulya') ?>
                 </h1>
