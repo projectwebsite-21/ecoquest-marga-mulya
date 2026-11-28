@@ -46,6 +46,14 @@ use App\Core\Security;
                             </div>
                         <?php endif; ?>
                         <p class="text-slate-600 text-xs break-words"><?= nl2br(Security::e($trackedMessage['message'])) ?></p>
+                        <?php if (!empty($trackedMessage['attachment_url'])): ?>
+                            <div class="pt-1">
+                                <div class="text-[11px] font-semibold text-slate-500 mb-1">Bukti Foto Lapangan:</div>
+                                <a href="<?= Security::e($trackedMessage['attachment_url']) ?>" target="_blank" class="inline-block">
+                                    <img src="<?= Security::e($trackedMessage['attachment_url']) ?>" alt="Bukti Lapangan" class="h-28 w-auto rounded-xl border border-slate-200 object-cover">
+                                </a>
+                            </div>
+                        <?php endif; ?>
                         <?php if (!empty($trackedMessage['admin_reply'])): ?>
                             <div class="mt-2 pt-2 border-t border-slate-200 text-xs text-emerald-800 break-words">
                                 <strong>Tanggapan Admin Desa:</strong><br><?= nl2br(Security::e($trackedMessage['admin_reply'])) ?>
@@ -60,7 +68,7 @@ use App\Core\Security;
 
         <div class="lg:col-span-3 min-w-0 bg-white border border-slate-200 rounded-2xl p-5 sm:p-8 shadow-sm">
             <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">Formulir Aspirasi, Laporan &amp; Usulan Data</h2>
-            <form method="POST" action="/kontak" class="space-y-4">
+            <form method="POST" action="/kontak" enctype="multipart/form-data" class="space-y-4">
                 <?= Security::csrfField() ?>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div class="min-w-0">
@@ -111,10 +119,28 @@ use App\Core\Security;
                     </div>
                 </div>
 
-                <div class="min-w-0">
-                    <label class="block text-sm font-semibold text-slate-700 mb-1">Isi Pesan / Alasan &amp; Bukti Lapangan *</label>
-                    <textarea name="message" rows="4" required placeholder="Jelaskan detail laporan atau alasan pembaruan data..." class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-emerald-600"></textarea>
+                <div class="min-w-0 space-y-3">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">Isi Pesan / Alasan &amp; Bukti Lapangan *</label>
+                        <textarea name="message" rows="4" required placeholder="Jelaskan detail laporan atau alasan pembaruan data..." class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-emerald-600"></textarea>
+                    </div>
+
+                    <!-- TAMBAH GAMBAR / CHOOSE FILE BUKTI LAPANGAN -->
+                    <div class="bg-slate-50 border border-dashed border-slate-300 rounded-2xl p-4 space-y-2.5">
+                        <label for="evidence-file-input" class="block text-xs sm:text-sm font-semibold text-slate-700">
+                            Lampiran Foto Bukti Lapangan (Opsional)
+                        </label>
+                        <input id="evidence-file-input" type="file" name="attachment_file" accept="image/jpeg,image/png,image/webp"
+                               class="block w-full text-xs sm:text-sm text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-100 file:text-emerald-800 hover:file:bg-emerald-200 cursor-pointer">
+                        <p class="text-[11px] text-slate-500">Format JPG, PNG, atau WEBP (maksimal 2 MB). Membantu admin memverifikasi laporan atau usulan data Anda.</p>
+
+                        <div id="evidence-preview-wrap" class="hidden pt-2 flex items-start gap-3">
+                            <img id="evidence-preview-img" src="" alt="Preview Bukti" class="h-24 w-auto rounded-xl border border-slate-200 object-cover shadow-sm">
+                            <button id="evidence-clear-btn" type="button" class="text-xs font-semibold text-rose-600 hover:underline">Hapus foto</button>
+                        </div>
+                    </div>
                 </div>
+
                 <button type="submit" class="w-full sm:w-auto min-h-[46px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-8 py-3 rounded-xl shadow transition">Kirim Pesan Sekarang</button>
             </form>
         </div>
@@ -131,5 +157,31 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     catSelect?.addEventListener('change', toggleBox);
     toggleBox();
+
+    // Preview foto bukti lapangan sebelum dikirim
+    const fileInput = document.getElementById('evidence-file-input');
+    const prevWrap = document.getElementById('evidence-preview-wrap');
+    const prevImg = document.getElementById('evidence-preview-img');
+    const clearBtn = document.getElementById('evidence-clear-btn');
+
+    fileInput?.addEventListener('change', () => {
+        const f = fileInput.files?.[0];
+        if (!f) {
+            prevWrap?.classList.add('hidden');
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            if (prevImg) prevImg.src = String(ev.target?.result || '');
+            prevWrap?.classList.remove('hidden');
+        };
+        reader.readAsDataURL(f);
+    });
+
+    clearBtn?.addEventListener('click', () => {
+        if (fileInput) fileInput.value = '';
+        if (prevImg) prevImg.src = '';
+        prevWrap?.classList.add('hidden');
+    });
 });
 </script>

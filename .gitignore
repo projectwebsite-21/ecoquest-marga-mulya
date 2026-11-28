@@ -3,3 +3,7 @@ vendor/
 node_modules/
 .DS_Store
 tailwindcss.exe
+
+public/uploads/
+
+public/assets/uploads/

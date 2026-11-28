@@ -239,6 +239,9 @@ $persenSelesai = $totalTiket > 0 ? round(($selesaiTiket / $totalTiket) * 100) : 
                             </div>
                         <?php endif; ?>
                         <p class="text-slate-600 text-xs break-words"><?= nl2br(Security::e($trackedMessage['message'])) ?></p>
+                        <?php if (!empty($trackedMessage['attachment_url'])): ?>
+                            <a href="<?= Security::e($trackedMessage['attachment_url']) ?>" target="_blank" class="inline-block pt-1"><img src="<?= Security::e($trackedMessage['attachment_url']) ?>" alt="Bukti" class="h-24 w-auto rounded-lg border border-slate-200 object-cover"></a>
+                        <?php endif; ?>
                         <?php if (!empty($trackedMessage['admin_reply'])): ?>
                             <div class="pt-2 border-t border-slate-200 text-xs text-emerald-800 break-words">
                                 <strong>Tanggapan Admin Desa:</strong><br><?= nl2br(Security::e($trackedMessage['admin_reply'])) ?>

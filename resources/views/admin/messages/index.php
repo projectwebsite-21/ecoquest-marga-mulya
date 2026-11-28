@@ -36,6 +36,14 @@ use App\Core\Security;
             <?php endif; ?>
 
             <p class="text-sm text-slate-700 bg-slate-50 p-3 rounded-xl break-words"><?= nl2br(Security::e($m['message'])) ?></p>
+            <?php if (!empty($m['attachment_url'])): ?>
+                <div class="pt-1">
+                    <div class="text-xs font-semibold text-slate-500 mb-1">Lampiran Foto Bukti Lapangan:</div>
+                    <a href="<?= Security::e($m['attachment_url']) ?>" target="_blank" class="inline-block">
+                        <img src="<?= Security::e($m['attachment_url']) ?>" alt="Bukti Warga" class="max-h-48 w-auto rounded-xl border border-slate-200 object-cover shadow-sm">
+                    </a>
+                </div>
+            <?php endif; ?>
 
             <?php if ($m['approval_status'] === 'pending'): ?>
                 <form method="POST" class="flex flex-col sm:flex-row gap-2.5">

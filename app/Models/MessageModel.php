@@ -14,7 +14,7 @@ final class MessageModel
         $hasProposal = !empty($data['target_statistic_id']) && $data['proposed_value'] !== null;
 
         $stmt = Database::getConnection()->prepare(
-            'INSERT INTO public_messages (ticket_code, sender_name, sender_contact, category, target_statistic_id, proposed_value, approval_status, subject, message, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+            'INSERT INTO public_messages (ticket_code, sender_name, sender_contact, category, target_statistic_id, proposed_value, approval_status, subject, message, attachment_url, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
         );
         $stmt->execute([
             $ticketCode,

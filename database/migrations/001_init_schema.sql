@@ -116,6 +116,7 @@ CREATE TABLE IF NOT EXISTS public_messages (
     approval_status ENUM('none', 'pending', 'approved', 'rejected') NOT NULL DEFAULT 'none',
     subject VARCHAR(180) NOT NULL,
     message TEXT NOT NULL,
+    attachment_url MEDIUMTEXT NULL,
     status ENUM('baru', 'diproses', 'selesai') NOT NULL DEFAULT 'baru',
     admin_reply TEXT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
