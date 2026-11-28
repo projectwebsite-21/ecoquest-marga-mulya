@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         'chartReligions', 'chartAgriculture', 'chartInfrastructure'
     ];
     if (!chartIds.some(id => document.getElementById(id)) || typeof Chart === 'undefined') return;
+    Chart.defaults.font.family = "'Inter', sans-serif";
 
     try {
         const res = await fetch('/api/charts');
