@@ -4,13 +4,22 @@ document.addEventListener('DOMContentLoaded', async () => {
         'chartLandUse', 'chartLivelihoods', 'chartEducations',
         'chartReligions', 'chartAgriculture', 'chartInfrastructure'
     ];
-    if (!chartIds.some(id => document.getElementById(id)) || typeof Chart === 'undefined') return;
+    const activeWraps = chartIds
+        .map(id => document.getElementById(id)?.parentElement)
+        .filter(Boolean);
+
+    if (activeWraps.length === 0 || typeof Chart === 'undefined') return;
     Chart.defaults.font.family = "'Inter', sans-serif";
+
+    // Aktifkan skeleton shimmer saat data grafik sedang dimuat
+    activeWraps.forEach(w => w.classList.add('skeleton-shimmer'));
 
     try {
         const res = await fetch('/api/charts');
         const data = await res.json();
         const palette = ['#059669', '#0284c7', '#d97706', '#7c3aed', '#e11d48', '#0d9488', '#4f46e5', '#64748b'];
+
+        activeWraps.forEach(w => w.classList.remove('skeleton-shimmer'));
 
         const makeChart = (id, type, items, labelKey, valKey, datasetLabel, customColor = null, extraOptions = {}) => {
             const ctx = document.getElementById(id);
@@ -35,46 +44,29 @@ document.addEventListener('DOMContentLoaded', async () => {
             });
         };
 
-        // Grafik Statistik Laporan Tiket Aspirasi di Beranda
         if (data.ticket_stats && document.getElementById('chartTicketStats')) {
             const ts = data.ticket_stats;
-            const ticketItems = [
-                { label: 'Baru / Menunggu', val: Number(ts.baru || 0) },
-                { label: 'Sedang Diproses', val: Number(ts.diproses || 0) },
-                { label: 'Selesai Ditangani', val: Number(ts.selesai || 0) },
-            ];
             makeChart(
-                'chartTicketStats',
-                'doughnut',
-                ticketItems,
-                'label',
-                'val',
-                'Jumlah Tiket',
-                ['#f59e0b', '#0284c7', '#059669']
+                'chartTicketStats', 'doughnut',
+                [
+                    { label: 'Baru / Menunggu', val: Number(ts.baru || 0) },
+                    { label: 'Sedang Diproses', val: Number(ts.diproses || 0) },
+                    { label: 'Selesai Ditangani', val: Number(ts.selesai || 0) },
+                ],
+                'label', 'val', 'Jumlah Tiket', ['#f59e0b', '#0284c7', '#059669']
             );
         }
 
         makeChart(
-            'chartKemendesIndex',
-            'bar',
-            data.kemendes_dimensions,
-            'label',
-            'value_number',
-            'Capaian Indeks (%)',
-            ['#059669', '#10b981', '#0284c7', '#0d9488', '#d97706', '#e11d48'],
+            'chartKemendesIndex', 'bar', data.kemendes_dimensions, 'label', 'value_number',
+            'Capaian Indeks (%)', ['#059669', '#10b981', '#0284c7', '#0d9488', '#d97706', '#e11d48'],
             { indexAxis: 'y', scales: { x: { min: 0, max: 100 } } }
         );
 
         const problemSocial = (data.problem_stats || []).filter(p => Number(p.value_number) >= 50);
         makeChart(
-            'chartVillageProblems',
-            'bar',
-            problemSocial,
-            'label',
-            'value_number',
-            'Jumlah Terdampak (KK / Rumah / Orang)',
-            '#e11d48',
-            { indexAxis: 'y' }
+            'chartVillageProblems', 'bar', problemSocial, 'label', 'value_number',
+            'Jumlah Terdampak (KK / Rumah / Orang)', '#e11d48', { indexAxis: 'y' }
         );
 
         makeChart('chartLandUse', 'doughnut', data.land_uses, 'category_name', 'area_hectares', 'Luas (Ha)');
@@ -84,6 +76,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         makeChart('chartAgriculture', 'bar', data.agriculture, 'label', 'value_number', 'Produksi (Ton/Tahun)');
         makeChart('chartInfrastructure', 'doughnut', data.infrastructure, 'label', 'value_number', 'Panjang (Km)');
     } catch (err) {
+        activeWraps.forEach(w => w.classList.remove('skeleton-shimmer'));
         console.error('Gagal memuat grafik:', err);
     }
 });

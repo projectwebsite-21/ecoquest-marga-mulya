@@ -64,7 +64,11 @@ document.addEventListener('DOMContentLoaded', () => {
         input.dispatchEvent(new Event('input', { bubbles: true }));
 
         if (submitBtn) submitBtn.disabled = true;
-        const typingEl = appendMsg('TIMO sedang mencari info desa...', false);
+        const typingEl = document.createElement('div');
+        typingEl.className = 'flex justify-start';
+        typingEl.innerHTML = '<div class="bg-white border border-slate-200 px-3.5 py-3 rounded-2xl rounded-bl-sm w-56 shadow-sm space-y-2"><div class="skeleton-shimmer skeleton-line w-3/4"></div><div class="skeleton-shimmer skeleton-line w-full"></div><div class="skeleton-shimmer skeleton-line w-1/2"></div></div>';
+        messages.appendChild(typingEl);
+        scrollToBottom();
 
         try {
             const res = await fetch('/api/chatbot', {
