@@ -93,6 +93,9 @@ $persenSelesai = $totalTiket > 0 ? round(($selesaiTiket / $totalTiket) * 100) : 
     </div>
 </section>
 
+<!-- 1B. WIDGET LIVE CLOCK & LIVE WEATHER DESA -->
+<?php require dirname(__DIR__) . '/components/clock_weather_widget.php'; ?>
+
 <!-- 2. LANDING BOARD INFO TERBARU (IMAGE SLIDER DINAMIS) -->
 <?php if (!empty($landingSlides)): ?>
 <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12">
