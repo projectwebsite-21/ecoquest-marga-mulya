@@ -158,8 +158,10 @@ document.addEventListener('DOMContentLoaded', () => {
     catSelect?.addEventListener('change', toggleBox);
     toggleBox();
 
-    // Preview foto bukti lapangan sebelum dikirim
-    const fileInput = document.getElementById('evidence-file-input');
+    const form = document.querySelector('form[action="/kontak"]');
+    const submitBtn = form?.querySelector('button[type="submit"]');
+    const fileInput = document.getElementById('evidence-file');
+    const hiddenData = document.getElementById('evidence-data');
     const prevWrap = document.getElementById('evidence-preview-wrap');
     const prevImg = document.getElementById('evidence-preview-img');
     const clearBtn = document.getElementById('evidence-clear-btn');
@@ -167,21 +169,63 @@ document.addEventListener('DOMContentLoaded', () => {
     fileInput?.addEventListener('change', () => {
         const f = fileInput.files?.[0];
         if (!f) {
+            if (hiddenData) hiddenData.value = '';
             prevWrap?.classList.add('hidden');
             return;
         }
+
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.dataset.origLabel = submitBtn.textContent;
+            submitBtn.textContent = 'Memproses gambar...';
+        }
+
         const reader = new FileReader();
-        reader.onload = (ev) => {
-            if (prevImg) prevImg.src = String(ev.target?.result || '');
-            prevWrap?.classList.remove('hidden');
+        reader.onload = (e) => {
+            const rawUrl = String(e.target?.result || '');
+            const img = new Image();
+            img.onload = () => {
+                const maxW = 900;
+                const scale = img.width > maxW ? (maxW / img.width) : 1;
+                const c = document.createElement('canvas');
+                c.width = Math.max(1, Math.round(img.width * scale));
+                c.height = Math.max(1, Math.round(img.height * scale));
+                c.getContext('2d')?.drawImage(img, 0, 0, c.width, c.height);
+
+                const compressedDataUrl = c.toDataURL('image/jpeg', 0.78);
+                if (hiddenData) hiddenData.value = compressedDataUrl;
+                if (prevImg) prevImg.src = compressedDataUrl;
+                prevWrap?.classList.remove('hidden');
+
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = submitBtn.dataset.origLabel || 'Kirim Pesan Sekarang';
+                }
+            };
+            img.onerror = () => {
+                if (hiddenData) hiddenData.value = '';
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = submitBtn.dataset.origLabel || 'Kirim Pesan Sekarang';
+                }
+            };
+            img.src = rawUrl;
         };
         reader.readAsDataURL(f);
     });
 
     clearBtn?.addEventListener('click', () => {
         if (fileInput) fileInput.value = '';
+        if (hiddenData) hiddenData.value = '';
         if (prevImg) prevImg.src = '';
         prevWrap?.classList.add('hidden');
+    });
+
+    // Jika gambar sudah dikompresi ke hiddenData, matikan fileInput agar Vercel tidak terbebani file mentah besar
+    form?.addEventListener('submit', () => {
+        if (hiddenData && hiddenData.value !== '' && fileInput) {
+            fileInput.disabled = true;
+        }
     });
 });
 </script>

@@ -37,7 +37,7 @@ use App\Core\Security;
                         <div>
                             <span class="font-bold text-slate-900"><?= Security::e($m['ticket_code']) ?></span> —
                             <span class="font-semibold"><?= Security::e($m['subject']) ?></span>
-                            <div class="text-xs text-slate-500">Dari: <?= Security::e($m['sender_name']) ?></div>
+                            <div class="text-xs text-slate-500">Dari: <?= Security::e($m['sender_name']) ?><?php if (!empty($m['evidence_image'])): ?> • <a href="/admin/messages" class="text-emerald-700 font-semibold hover:underline">Ada Bukti Foto</a><?php endif; ?></div>
                         </div>
                         <span class="h-fit text-xs uppercase font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800"><?= Security::e($m['status']) ?></span>
                     </div>

@@ -65,53 +65,49 @@ final class ContactController extends Controller
 
         try {
             $evidenceImage = null;
-            $file = $_FILES['evidence_file'] ?? null;
 
-            if (is_array($file) && ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK && !empty($file['tmp_name']) && is_uploaded_file($file['tmp_name'])) {
-                if (($file['size'] ?? 0) > 5 * 1024 * 1024) {
-                    Session::flash('error', 'Ukuran gambar bukti lapangan maksimal 5 MB.');
+            // Jalur Utama (Ringan & 100% Stabil di Vercel): Gambar terkompresi dari browser (evidence_data)
+            $encodedInput = trim((string) ($_POST['evidence_data'] ?? ''));
+            if ($encodedInput !== '') {
+                if (!preg_match('#^data:image/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)$#', $encodedInput, $m)) {
+                    Session::flash('error', 'Format lampiran gambar tidak valid. Gunakan JPG, PNG, atau WEBP.');
                     $this->redirect('/kontak');
                 }
-
-                // Deteksi tipe gambar aman tanpa bergantung pada ekstensi fileinfo
-                $mime = '';
-                $imgInfo = @getimagesize($file['tmp_name']);
-                if (is_array($imgInfo) && !empty($imgInfo['mime'])) {
-                    $mime = (string) $imgInfo['mime'];
-                } else {
-                    $head = @file_get_contents($file['tmp_name'], false, null, 0, 12) ?: '';
-                    if (str_starts_with($head, "\xFF\xD8\xFF")) {
-                        $mime = 'image/jpeg';
-                    } elseif (str_starts_with($head, "\x89PNG\r\n\x1A\n")) {
-                        $mime = 'image/png';
-                    } elseif (str_starts_with($head, 'RIFF') && substr($head, 8, 4) === 'WEBP') {
-                        $mime = 'image/webp';
+                $decoded = base64_decode($m[2], true);
+                if ($decoded === false || strlen($decoded) > 2500000) {
+                    Session::flash('error', 'Ukuran gambar lampiran terlalu besar.');
+                    $this->redirect('/kontak');
+                }
+                $evidenceImage = $encodedInput;
+            } else {
+                // Jalur Cadangan jika JS tidak mengisi evidence_data
+                $file = $_FILES['evidence_file'] ?? null;
+                if (is_array($file) && ($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
+                    if (($file['error'] ?? 0) !== UPLOAD_ERR_OK) {
+                        Session::flash('error', 'Upload foto gagal (kode error ' . (int) $file['error'] . '). Coba pilih foto dengan ukuran lebih kecil.');
+                        $this->redirect('/kontak');
                     }
-                }
 
-                $extMap = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
-                if (!isset($extMap[$mime])) {
-                    Session::flash('error', 'Format gambar bukti harus JPG, PNG, atau WEBP.');
-                    $this->redirect('/kontak');
-                }
-
-                $cloudUrl = (new CloudinaryService())->uploadOrFallback($file, '');
-                if ($cloudUrl !== '') {
-                    $evidenceImage = $cloudUrl;
-                } else {
-                    $isVercel = (bool) app_env('VERCEL', false) || (bool) app_env('VERCEL_ENV', false);
-                    $uploadDir = dirname(__DIR__, 3) . '/public/assets/uploads/evidence';
-                    if (!$isVercel && (is_dir($uploadDir) || @mkdir($uploadDir, 0775, true)) && is_writable($uploadDir)) {
-                        $filename = 'bukti-' . bin2hex(random_bytes(8)) . '.' . $extMap[$mime];
-                        if (@move_uploaded_file($file['tmp_name'], $uploadDir . '/' . $filename)) {
-                            $evidenceImage = '/assets/uploads/evidence/' . $filename;
+                    if (!empty($file['tmp_name']) && is_uploaded_file($file['tmp_name'])) {
+                        $mime = '';
+                        $imgInfo = @getimagesize($file['tmp_name']);
+                        if (is_array($imgInfo) && !empty($imgInfo['mime'])) {
+                            $mime = (string) $imgInfo['mime'];
                         }
-                    }
+                        $extMap = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
+                        if (!isset($extMap[$mime])) {
+                            Session::flash('error', 'Format gambar bukti harus JPG, PNG, atau WEBP.');
+                            $this->redirect('/kontak');
+                        }
 
-                    if ($evidenceImage === null) {
-                        $rawBytes = @file_get_contents($file['tmp_name']);
-                        if ($rawBytes !== false && strlen($rawBytes) <= 1800000) {
-                            $evidenceImage = 'data:' . $mime . ';base64,' . base64_encode($rawBytes);
+                        $cloudUrl = (new CloudinaryService())->uploadOrFallback($file, '');
+                        if ($cloudUrl !== '') {
+                            $evidenceImage = $cloudUrl;
+                        } else {
+                            $rawBytes = @file_get_contents($file['tmp_name']);
+                            if ($rawBytes !== false && strlen($rawBytes) <= 2000000) {
+                                $evidenceImage = 'data:' . $mime . ';base64,' . base64_encode($rawBytes);
+                            }
                         }
                     }
                 }

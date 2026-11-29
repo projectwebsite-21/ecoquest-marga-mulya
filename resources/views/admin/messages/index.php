@@ -1,8 +1,19 @@
 <?php
 use App\Core\Security;
 ?>
-<div class="flex justify-end mb-4"><a href="/admin/messages/export" class="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm">&#11015; Unduh Laporan Aspirasi (Excel/CSV)</a></div>
+<div class="flex justify-end mb-4">
+    <a href="/admin/messages/export" class="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm">
+        &#11015; Unduh Laporan Aspirasi (Excel/CSV)
+    </a>
+</div>
+
 <div class="space-y-4">
+    <?php if (empty($messages)): ?>
+        <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 text-sm">
+            Belum ada pesan atau pengaduan warga yang masuk.
+        </div>
+    <?php endif; ?>
+
     <?php foreach ($messages as $m): ?>
         <div class="bg-white rounded-2xl border <?= $m['approval_status'] === 'pending' ? 'border-amber-400 ring-2 ring-amber-100' : 'border-slate-200' ?> p-4 sm:p-5 shadow-sm space-y-3 min-w-0">
             <div class="flex flex-wrap justify-between items-start gap-2">
@@ -36,13 +47,36 @@ use App\Core\Security;
             <?php endif; ?>
 
             <p class="text-sm text-slate-700 bg-slate-50 p-3 rounded-xl break-words"><?= nl2br(Security::e($m['message'])) ?></p>
-            <?php if (!empty($m['attachment_url'])): ?>
-                <div class="pt-1">
-                    <div class="text-xs font-semibold text-slate-500 mb-1">Lampiran Foto Bukti Lapangan:</div>
-                    <a href="<?= Security::e($m['attachment_url']) ?>" target="_blank" class="inline-block">
-                        <img src="<?= Security::e($m['attachment_url']) ?>" alt="Bukti Warga" class="max-h-48 w-auto rounded-xl border border-slate-200 object-cover shadow-sm">
-                    </a>
+
+            <?php if (!empty($m['evidence_image'])): ?>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <button type="button"
+                                data-admin-view-img
+                                data-src="<?= Security::e($m['evidence_image']) ?>"
+                                data-title="<?= Security::e($m['ticket_code'] . ' — ' . $m['subject']) ?>"
+                                data-sender="<?= Security::e('Pelapor: ' . $m['sender_name']) ?>"
+                                data-filename="<?= Security::e('bukti-' . $m['ticket_code'] . '.jpg') ?>"
+                                class="shrink-0 group relative overflow-hidden rounded-xl border border-slate-300 focus:outline-none">
+                            <img src="<?= Security::e($m['evidence_image']) ?>" alt="Thumbnail Bukti" class="w-24 h-16 sm:w-28 sm:h-20 object-cover group-hover:scale-105 transition">
+                        </button>
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold text-slate-800">Lampiran Bukti Foto Lapangan</div>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Klik gambar atau tombol di samping untuk memperbesar.</p>
+                        </div>
+                    </div>
+                    <button type="button"
+                            data-admin-view-img
+                            data-src="<?= Security::e($m['evidence_image']) ?>"
+                            data-title="<?= Security::e($m['ticket_code'] . ' — ' . $m['subject']) ?>"
+                            data-sender="<?= Security::e('Pelapor: ' . $m['sender_name']) ?>"
+                            data-filename="<?= Security::e('bukti-' . $m['ticket_code'] . '.jpg') ?>"
+                            class="w-full sm:w-auto min-h-[40px] bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-xl shrink-0">
+                        Lihat Gambar Penuh
+                    </button>
                 </div>
+            <?php else: ?>
+                <div class="text-xs text-slate-400 italic px-1">Tidak ada lampiran gambar pada tiket ini.</div>
             <?php endif; ?>
 
             <?php if ($m['approval_status'] === 'pending'): ?>
@@ -72,4 +106,24 @@ use App\Core\Security;
             <?php endif; ?>
         </div>
     <?php endforeach; ?>
+</div>
+
+<!-- MODAL LIGHTBOX LIHAT GAMBAR BUKTI LAPANGAN -->
+<div id="admin-img-modal" class="hidden fixed inset-0 z-50 bg-black/80 items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl">
+        <div class="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-slate-200">
+            <div class="min-w-0">
+                <h3 id="admin-img-title" class="font-bold text-slate-900 text-sm sm:text-base truncate"></h3>
+                <p id="admin-img-sender" class="text-xs text-slate-500 truncate"></p>
+            </div>
+            <button id="admin-img-close" type="button" class="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-full hover:bg-slate-100 text-2xl leading-none text-slate-600">&times;</button>
+        </div>
+        <div class="bg-slate-950 flex items-center justify-center p-2">
+            <img id="admin-img-preview" src="" alt="Bukti Foto Lapangan" class="max-w-full max-h-[70vh] object-contain">
+        </div>
+        <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+            <a id="admin-img-download" href="#" download="bukti-laporan.jpg" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-xl">Unduh Foto</a>
+            <button id="admin-img-close-btn" type="button" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-4 py-2 rounded-xl">Tutup</button>
+        </div>
+    </div>
 </div>
