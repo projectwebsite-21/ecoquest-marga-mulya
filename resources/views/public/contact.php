@@ -37,7 +37,7 @@ use App\Core\Security;
                             <span class="font-bold text-slate-900"><?= Security::e($trackedMessage['ticket_code']) ?></span>
                             <span class="text-xs uppercase font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800"><?= Security::e($trackedMessage['status']) ?></span>
                         </div>
-                        <div class="font-semibold text-slate-800 break-words"><?= Security::e($trackedMessage['subject']) ?></div>
+                        <div class="text-[11px] text-slate-500">Dikirim: <?= Security::e(date('d M Y, H:i', strtotime($trackedMessage['created_at']))) ?> WIB</div><div class="font-semibold text-slate-800 break-words"><?= Security::e($trackedMessage['subject']) ?></div>
                         <?php if (!empty($trackedMessage['stat_label'])): ?>
                             <div class="text-xs bg-amber-50 border border-amber-200 p-2.5 rounded-lg text-amber-900 break-words">
                                 <strong>Usulan Data:</strong> <?= Security::e($trackedMessage['stat_label']) ?> &rarr;

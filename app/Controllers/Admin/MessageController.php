@@ -74,4 +74,14 @@ final class MessageController extends Controller
         }
         fclose($out);
     }
+
+    public function delete(): void
+    {
+        $id = (int) ($_POST['id'] ?? 0);
+        if ($id > 0) {
+            (new MessageModel())->delete($id);
+            Session::flash('success', 'Tiket pengaduan berhasil dihapus.');
+        }
+        $this->redirect('/admin/messages');
+    }
 }

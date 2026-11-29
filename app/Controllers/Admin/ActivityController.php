@@ -54,4 +54,28 @@ final class ActivityController extends Controller
         }
         $this->redirect('/admin/activities');
     }
+
+    public function update(): void
+    {
+        $id = (int) ($_POST['id'] ?? 0);
+        $title = trim((string) ($_POST['title'] ?? ''));
+        if ($id > 0 && $title !== '') {
+            $manualUrl = trim((string) ($_POST['image_url'] ?? ''));
+            $fallback = $manualUrl !== '' ? $manualUrl : '/assets/img/galeri-mangrove.jpg';
+            $imgUrl = (new CloudinaryService())->uploadOrFallback($_FILES['image_file'] ?? null, $fallback);
+
+            (new ActivityModel())->update($id, [
+                'title' => $title,
+                'category' => $_POST['category'] ?? 'kegiatan_rutin',
+                'organization_name' => trim((string) ($_POST['organization_name'] ?? 'Pemerintah Desa')),
+                'schedule_info' => trim((string) ($_POST['schedule_info'] ?? '-')),
+                'event_date' => trim((string) ($_POST['event_date'] ?? date('Y-m-d'))),
+                'content' => trim((string) ($_POST['content'] ?? '')),
+                'image_url' => $imgUrl,
+                'is_published' => isset($_POST['is_published']),
+            ]);
+            Session::flash('success', "Kegiatan '{$title}' berhasil diperbarui.");
+        }
+        $this->redirect('/admin/activities');
+    }
 }

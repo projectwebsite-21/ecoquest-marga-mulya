@@ -52,4 +52,25 @@ final class GalleryController extends Controller
         }
         $this->redirect('/admin/galleries');
     }
+
+    public function update(): void
+    {
+        $id = (int) ($_POST['id'] ?? 0);
+        $title = trim((string) ($_POST['title'] ?? ''));
+        if ($id > 0 && $title !== '') {
+            $manualUrl = trim((string) ($_POST['media_url'] ?? ''));
+            $fallback = $manualUrl !== '' ? $manualUrl : '/assets/img/galeri-pantai.jpg';
+            $mediaUrl = (new CloudinaryService())->uploadOrFallback($_FILES['image_file'] ?? null, $fallback);
+
+            (new GalleryModel())->update($id, [
+                'title' => $title,
+                'category' => $_POST['category'] ?? 'kegiatan',
+                'media_url' => $mediaUrl,
+                'caption' => trim((string) ($_POST['caption'] ?? '')),
+                'taken_at' => trim((string) ($_POST['taken_at'] ?? date('Y-m-d'))),
+            ]);
+            Session::flash('success', "Foto galeri '{$title}' berhasil diperbarui.");
+        }
+        $this->redirect('/admin/galleries');
+    }
 }

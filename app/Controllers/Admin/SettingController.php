@@ -56,4 +56,16 @@ final class SettingController extends Controller
         }
         $this->redirect('/admin/settings');
     }
+
+    public function updateLandUse(): void
+    {
+        $id = (int) ($_POST['id'] ?? 0);
+        $cat = trim((string) ($_POST['category_name'] ?? ''));
+        $area = (float) ($_POST['area_hectares'] ?? 0);
+        if ($id > 0 && $cat !== '') {
+            (new LandUseModel())->update($id, $cat, $area);
+            Session::flash('success', "Data penggunaan lahan '{$cat}' diperbarui.");
+        }
+        $this->redirect('/admin/settings');
+    }
 }

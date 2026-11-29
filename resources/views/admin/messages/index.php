@@ -24,10 +24,10 @@ use App\Core\Security;
                         <span class="inline-block ml-1 text-[11px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Usulan Update Data</span>
                     <?php endif; ?>
                     <div class="text-xs text-slate-500 mt-1 break-words">
-                        Pengirim: <?= Security::e($m['sender_name']) ?> (<?= Security::e($m['sender_contact']) ?>) • Kategori: <?= Security::e($m['category']) ?>
+                        Pengirim: <?= Security::e($m['sender_name']) ?> (<?= Security::e($m['sender_contact']) ?>) • Kategori: <?= Security::e($m['category']) ?> • Dikirim: <strong><?= Security::e(date('d M Y, H:i', strtotime($m['created_at']))) ?> WIB</strong>
                     </div>
                 </div>
-                <span class="h-fit text-xs uppercase font-bold px-3 py-1 rounded-full bg-slate-100 shrink-0"><?= Security::e($m['status']) ?></span>
+                <div class="flex items-center gap-2 shrink-0"><span class="h-fit text-xs uppercase font-bold px-3 py-1 rounded-full bg-slate-100"><?= Security::e($m['status']) ?></span><form method="POST" action="/admin/messages/delete" data-confirm="Hapus tiket pengaduan ini permanen?"><?= Security::csrfField() ?><input type="hidden" name="id" value="<?= (int) $m['id'] ?>"><button type="submit" class="text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 px-2.5 py-1 rounded-full">Hapus</button></form></div>
             </div>
 
             <?php if (!empty($m['target_statistic_id']) && !empty($m['stat_label'])): ?>

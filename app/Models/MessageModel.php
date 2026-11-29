@@ -27,9 +27,10 @@ final class MessageModel
             $data['message'],
             $data['evidence_image'] ?? null,
             'baru',
+            date('Y-m-d H:i:s'),
         ];
 
-        $sql = 'INSERT INTO public_messages (ticket_code, sender_name, sender_contact, category, target_statistic_id, proposed_value, approval_status, subject, message, evidence_image, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)';
+        $sql = 'INSERT INTO public_messages (ticket_code, sender_name, sender_contact, category, target_statistic_id, proposed_value, approval_status, subject, message, evidence_image, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)';
 
         try {
             $pdo->prepare($sql)->execute($params);
@@ -152,5 +153,10 @@ final class MessageModel
         $replyText = $adminReply !== '' ? $adminReply : 'Mohon maaf, usulan pembaruan data belum dapat disetujui setelah verifikasi lapangan.';
         $stmt = Database::getConnection()->prepare("UPDATE public_messages SET status = 'selesai', approval_status = 'rejected', admin_reply = ? WHERE id = ?");
         $stmt->execute([$replyText, $id]);
+    }
+
+    public function delete(int $id): void
+    {
+        Database::getConnection()->prepare('DELETE FROM public_messages WHERE id = ?')->execute([$id]);
     }
 }

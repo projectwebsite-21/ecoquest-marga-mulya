@@ -80,4 +80,39 @@ final class OfficialController extends Controller
         }
         $this->redirect('/admin/officials');
     }
+
+    public function updateOfficial(): void
+    {
+        $id = (int) ($_POST['id'] ?? 0);
+        $name = trim((string) ($_POST['name'] ?? ''));
+        if ($id > 0 && $name !== '') {
+            (new OfficialModel())->update($id, [
+                'name' => $name,
+                'position' => trim((string) ($_POST['position'] ?? '')),
+                'level' => $_POST['level'] ?? 'desa',
+                'gender' => $_POST['gender'] ?? 'L',
+                'education' => trim((string) ($_POST['education'] ?? 'SLTA')),
+                'status' => trim((string) ($_POST['status'] ?? 'Aktif')),
+            ]);
+            Session::flash('success', "Data aparat '{$name}' diperbarui.");
+        }
+        $this->redirect('/admin/officials');
+    }
+
+    public function updateFacility(): void
+    {
+        $id = (int) ($_POST['id'] ?? 0);
+        $name = trim((string) ($_POST['name'] ?? ''));
+        if ($id > 0 && $name !== '') {
+            (new FacilityModel())->update($id, [
+                'category' => $_POST['category'] ?? 'pemerintahan',
+                'sub_type' => trim((string) ($_POST['sub_type'] ?? 'Umum')),
+                'name' => $name,
+                'quantity' => (int) ($_POST['quantity'] ?? 1),
+                'condition_note' => trim((string) ($_POST['condition_note'] ?? 'Baik')),
+            ]);
+            Session::flash('success', "Fasilitas '{$name}' diperbarui.");
+        }
+        $this->redirect('/admin/officials');
+    }
 }

@@ -8,7 +8,7 @@ use App\Core\Security;
             <form method="POST" action="/admin/officials/store" class="space-y-3 text-sm">
                 <?= Security::csrfField() ?>
                 <input type="text" name="name" required placeholder="Nama Lengkap & Gelar" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
-                <input type="text" name="position" required placeholder="Jabatan (mis: Kasi Pelayanan)" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                <input type="text" name="position" required placeholder="Jabatan" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
                 <div class="grid grid-cols-2 gap-2">
                     <select name="level" class="px-3 py-2 border border-slate-300 rounded-xl"><option value="desa">Desa</option><option value="kecamatan">Kecamatan</option></select>
                     <select name="gender" class="px-3 py-2 border border-slate-300 rounded-xl"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select>
@@ -20,26 +20,33 @@ use App\Core\Security;
                 <button type="submit" class="w-full bg-emerald-600 text-white font-bold py-2.5 rounded-xl">Simpan Aparat</button>
             </form>
         </div>
-        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm overflow-x-auto">
-            <h2 class="font-bold mb-3">Daftar Aparat Pemerintahan (Data B)</h2>
-            <table class="w-full text-sm text-left">
-                <thead class="bg-slate-50"><tr><th class="p-2.5">Nama</th><th class="p-2.5">Jabatan</th><th class="p-2.5">Tingkat</th><th class="p-2.5">Aksi</th></tr></thead>
-                <tbody class="divide-y divide-slate-100">
-                    <?php foreach ($officials as $o): ?>
-                        <tr>
-                            <td class="p-2.5 font-semibold"><?= Security::e($o['name']) ?></td>
-                            <td class="p-2.5"><?= Security::e($o['position']) ?></td>
-                            <td class="p-2.5 uppercase text-xs"><?= Security::e($o['level']) ?></td>
-                            <td class="p-2.5">
-                                <form method="POST" action="/admin/officials/delete" data-confirm="Hapus aparat ini?">
-                                    <?= Security::csrfField() ?><input type="hidden" name="id" value="<?= (int) $o['id'] ?>">
-                                    <button type="submit" class="text-xs text-rose-600 font-semibold">Hapus</button>
-                                </form>
-                            </td>
-                        </tr>
-                    <?php endforeach; ?>
-                </tbody>
-            </table>
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <h2 class="font-bold">CRUD Aparat Pemerintahan (Data B)</h2>
+            <?php foreach ($officials as $o): ?>
+                <div class="border border-slate-200 rounded-xl p-3 bg-slate-50 space-y-2 text-xs">
+                    <form method="POST" action="/admin/officials/update" class="grid sm:grid-cols-6 gap-2 items-center">
+                        <?= Security::csrfField() ?>
+                        <input type="hidden" name="id" value="<?= (int) $o['id'] ?>">
+                        <input type="text" name="name" value="<?= Security::e($o['name']) ?>" class="sm:col-span-2 px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white font-semibold">
+                        <input type="text" name="position" value="<?= Security::e($o['position']) ?>" class="sm:col-span-2 px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white">
+                        <select name="level" class="px-2 py-1.5 border border-slate-300 rounded-lg bg-white">
+                            <option value="desa" <?= $o['level'] === 'desa' ? 'selected' : '' ?>>Desa</option>
+                            <option value="kecamatan" <?= $o['level'] === 'kecamatan' ? 'selected' : '' ?>>Kecamatan</option>
+                        </select>
+                        <input type="hidden" name="gender" value="<?= Security::e($o['gender']) ?>">
+                        <input type="hidden" name="education" value="<?= Security::e($o['education']) ?>">
+                        <input type="hidden" name="status" value="<?= Security::e($o['status']) ?>">
+                        <button type="submit" class="bg-emerald-600 text-white font-bold py-1.5 px-3 rounded-lg">Update</button>
+                    </form>
+                    <div class="flex justify-between items-center text-[11px] text-slate-500">
+                        <span>Pendidikan: <?= Security::e($o['education']) ?> • Status: <?= Security::e($o['status']) ?></span>
+                        <form method="POST" action="/admin/officials/delete" data-confirm="Hapus aparat ini?">
+                            <?= Security::csrfField() ?><input type="hidden" name="id" value="<?= (int) $o['id'] ?>">
+                            <button type="submit" class="text-rose-600 font-bold hover:underline">Hapus</button>
+                        </form>
+                    </div>
+                </div>
+            <?php endforeach; ?>
         </div>
     </div>
 
@@ -62,26 +69,33 @@ use App\Core\Security;
                 <button type="submit" class="w-full bg-slate-800 text-white font-bold py-2.5 rounded-xl">Simpan Fasilitas</button>
             </form>
         </div>
-        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm overflow-x-auto">
-            <h2 class="font-bold mb-3">Direktori Fasilitas Publik</h2>
-            <table class="w-full text-sm text-left">
-                <thead class="bg-slate-50"><tr><th class="p-2.5">Kategori</th><th class="p-2.5">Nama</th><th class="p-2.5">Jumlah</th><th class="p-2.5">Aksi</th></tr></thead>
-                <tbody class="divide-y divide-slate-100">
-                    <?php foreach ($facilities as $f): ?>
-                        <tr>
-                            <td class="p-2.5 capitalize text-emerald-700 font-medium"><?= Security::e($f['category']) ?></td>
-                            <td class="p-2.5 font-semibold"><?= Security::e($f['name']) ?></td>
-                            <td class="p-2.5"><?= (int) $f['quantity'] ?></td>
-                            <td class="p-2.5">
-                                <form method="POST" action="/admin/facilities/delete" data-confirm="Hapus fasilitas?">
-                                    <?= Security::csrfField() ?><input type="hidden" name="id" value="<?= (int) $f['id'] ?>">
-                                    <button type="submit" class="text-xs text-rose-600 font-semibold">Hapus</button>
-                                </form>
-                            </td>
-                        </tr>
-                    <?php endforeach; ?>
-                </tbody>
-            </table>
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <h2 class="font-bold">CRUD Direktori Fasilitas Publik</h2>
+            <?php foreach ($facilities as $f): ?>
+                <div class="border border-slate-200 rounded-xl p-3 bg-slate-50 space-y-2 text-xs">
+                    <form method="POST" action="/admin/facilities/update" class="grid sm:grid-cols-6 gap-2 items-center">
+                        <?= Security::csrfField() ?>
+                        <input type="hidden" name="id" value="<?= (int) $f['id'] ?>">
+                        <select name="category" class="px-2 py-1.5 border border-slate-300 rounded-lg bg-white">
+                            <?php foreach (['pemerintahan','keamanan','ibadah','pendidikan','kesehatan','ekonomi'] as $cat): ?>
+                                <option value="<?= $cat ?>" <?= $f['category'] === $cat ? 'selected' : '' ?>><?= ucfirst($cat) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                        <input type="text" name="name" value="<?= Security::e($f['name']) ?>" class="sm:col-span-2 px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white font-semibold">
+                        <input type="number" name="quantity" value="<?= (int) $f['quantity'] ?>" class="px-2 py-1.5 border border-slate-300 rounded-lg bg-white">
+                        <input type="text" name="condition_note" value="<?= Security::e($f['condition_note']) ?>" class="px-2 py-1.5 border border-slate-300 rounded-lg bg-white">
+                        <input type="hidden" name="sub_type" value="<?= Security::e($f['sub_type']) ?>">
+                        <button type="submit" class="bg-emerald-600 text-white font-bold py-1.5 px-3 rounded-lg">Update</button>
+                    </form>
+                    <div class="flex justify-between items-center text-[11px] text-slate-500">
+                        <span>Jenis: <?= Security::e($f['sub_type']) ?></span>
+                        <form method="POST" action="/admin/facilities/delete" data-confirm="Hapus fasilitas?">
+                            <?= Security::csrfField() ?><input type="hidden" name="id" value="<?= (int) $f['id'] ?>">
+                            <button type="submit" class="text-rose-600 font-bold hover:underline">Hapus</button>
+                        </form>
+                    </div>
+                </div>
+            <?php endforeach; ?>
         </div>
     </div>
 </div>

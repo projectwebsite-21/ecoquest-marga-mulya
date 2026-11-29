@@ -100,4 +100,14 @@ return static function (Router $router): void {
     $router->post('/admin/password', [DashboardController::class, 'changePassword'], [AuthMiddleware::class, CsrfMiddleware::class]);
     $router->get('/admin/messages/export', [AdminMessageController::class, 'exportCsv'], [AuthMiddleware::class]);
     $router->get('/admin/statistics/export', [AdminStatisticController::class, 'exportCsv'], [AuthMiddleware::class]);
+
+    $router->post('/admin/settings/land-use/update', [AdminSettingController::class, 'updateLandUse'], [AuthMiddleware::class, CsrfMiddleware::class]);
+    $router->post('/admin/officials/update', [AdminOfficialController::class, 'updateOfficial'], [AuthMiddleware::class, CsrfMiddleware::class]);
+    $router->post('/admin/facilities/update', [AdminOfficialController::class, 'updateFacility'], [AuthMiddleware::class, CsrfMiddleware::class]);
+    $router->post('/admin/activities/update', [AdminActivityController::class, 'update'], [AuthMiddleware::class, CsrfMiddleware::class]);
+    $router->post('/admin/galleries/update', [AdminGalleryController::class, 'update'], [AuthMiddleware::class, CsrfMiddleware::class]);
+    $router->post('/admin/messages/delete', [AdminMessageController::class, 'delete'], [AuthMiddleware::class, CsrfMiddleware::class]);
+    $router->post('/admin/users/store', [DashboardController::class, 'storeUser'], [AuthMiddleware::class, CsrfMiddleware::class]);
+    $router->post('/admin/users/update', [DashboardController::class, 'updateUser'], [AuthMiddleware::class, CsrfMiddleware::class]);
+    $router->post('/admin/users/delete', [DashboardController::class, 'deleteUser'], [AuthMiddleware::class, CsrfMiddleware::class]);
 };
