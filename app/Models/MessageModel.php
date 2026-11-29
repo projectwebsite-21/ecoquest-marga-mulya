@@ -5,18 +5,17 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Core\Database;
+use PDOException;
 
 final class MessageModel
 {
     public function create(array $data): string
     {
+        $pdo = Database::getConnection();
         $ticketCode = 'EQ-' . date('Y') . '-' . strtoupper(substr(bin2hex(random_bytes(3)), 0, 5));
         $hasProposal = !empty($data['target_statistic_id']) && $data['proposed_value'] !== null;
 
-        $stmt = Database::getConnection()->prepare(
-            'INSERT INTO public_messages (ticket_code, sender_name, sender_contact, category, target_statistic_id, proposed_value, approval_status, subject, message, attachment_url, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
-        );
-        $stmt->execute([
+        $params = [
             $ticketCode,
             $data['sender_name'],
             $data['sender_contact'],
@@ -26,9 +25,41 @@ final class MessageModel
             $hasProposal ? 'pending' : 'none',
             $data['subject'],
             $data['message'],
+            $data['evidence_image'] ?? null,
             'baru',
-        ]);
+        ];
+
+        $sql = 'INSERT INTO public_messages (ticket_code, sender_name, sender_contact, category, target_statistic_id, proposed_value, approval_status, subject, message, evidence_image, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)';
+
+        try {
+            $pdo->prepare($sql)->execute($params);
+        } catch (PDOException $e) {
+            // Auto-repair skema jika tabel di Cloud DB tertinggal versi lama
+            $this->ensureColumns();
+            $pdo->prepare($sql)->execute($params);
+        }
+
         return $ticketCode;
+    }
+
+    private function ensureColumns(): void
+    {
+        $pdo = Database::getConnection();
+        $cols = $pdo->query("SHOW COLUMNS FROM public_messages")->fetchAll(\PDO::FETCH_COLUMN);
+        $pdo->exec("ALTER TABLE public_messages MODIFY COLUMN category ENUM('layanan_umum','infrastruktur','wisata_umkm','lingkungan','saran','usulan_data') NOT NULL DEFAULT 'layanan_umum'");
+
+        if (!in_array('target_statistic_id', $cols, true)) {
+            $pdo->exec("ALTER TABLE public_messages ADD COLUMN target_statistic_id INT UNSIGNED NULL AFTER category");
+        }
+        if (!in_array('proposed_value', $cols, true)) {
+            $pdo->exec("ALTER TABLE public_messages ADD COLUMN proposed_value DECIMAL(12,2) NULL AFTER target_statistic_id");
+        }
+        if (!in_array('approval_status', $cols, true)) {
+            $pdo->exec("ALTER TABLE public_messages ADD COLUMN approval_status ENUM('none','pending','approved','rejected') NOT NULL DEFAULT 'none' AFTER proposed_value");
+        }
+        if (!in_array('evidence_image', $cols, true)) {
+            $pdo->exec("ALTER TABLE public_messages ADD COLUMN evidence_image MEDIUMTEXT NULL AFTER message");
+        }
     }
 
     public function findByTicket(string $ticketCode): ?array

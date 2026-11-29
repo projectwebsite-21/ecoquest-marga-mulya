@@ -52,7 +52,7 @@ CREATE TABLE IF NOT EXISTS facilities (
 
 CREATE TABLE IF NOT EXISTS statistic_items (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    domain ENUM('pemerintahan', 'kependudukan', 'agama', 'pendidikan', 'kesehatan', 'pertanian', 'peternakan', 'ekonomi', 'infrastruktur') NOT NULL,
+    domain ENUM('pemerintahan', 'kependudukan', 'agama', 'pendidikan', 'kesehatan', 'pertanian', 'peternakan', 'ekonomi', 'infrastruktur', 'indeks_desa', 'masalah_desa') NOT NULL,
     sub_group VARCHAR(120) NOT NULL,
     label VARCHAR(150) NOT NULL,
     value_number DECIMAL(12,2) NOT NULL DEFAULT 0.00,
@@ -116,7 +116,7 @@ CREATE TABLE IF NOT EXISTS public_messages (
     approval_status ENUM('none', 'pending', 'approved', 'rejected') NOT NULL DEFAULT 'none',
     subject VARCHAR(180) NOT NULL,
     message TEXT NOT NULL,
-    attachment_url MEDIUMTEXT NULL,
+    evidence_image MEDIUMTEXT NULL,
     status ENUM('baru', 'diproses', 'selesai') NOT NULL DEFAULT 'baru',
     admin_reply TEXT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
