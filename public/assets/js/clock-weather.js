@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderIcons();
 
     // =====================================================
-    // 1. MODUL LIVE CLOCK (24 JAM, TANGGAL ID / EN OTOMATIS)
+    // 1. MODUL LIVE CLOCK (24 JAM, BERJALAN INDEPENDEN)
     // =====================================================
     const timeEl = document.getElementById('cw-clock-time');
     const dateEl = document.getElementById('cw-clock-date');
@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setInterval(updateClock, 1000);
 
     // =====================================================
-    // 2. MODUL LIVE WEATHER (OPEN-METEO API, ID / EN)
+    // 2. MODUL LIVE WEATHER (OPEN-METEO API, REFRESH 15 MENIT)
     // =====================================================
     const loadingEl   = document.getElementById('cw-weather-loading');
     const errorEl     = document.getElementById('cw-weather-error');
@@ -119,19 +119,17 @@ document.addEventListener('DOMContentLoaded', () => {
         renderIcons();
     };
 
-    const setState = (state, msg = '') => {
+    const setWeatherState = (state, msg = '') => {
         if (!loadingEl || !errorEl || !contentEl) return;
         loadingEl.classList.toggle('hidden', state !== 'loading');
         errorEl.classList.toggle('hidden', state !== 'error');
         contentEl.classList.toggle('hidden', state !== 'ready');
-        if (state === 'error' && errorMsgEl && msg) {
-            errorMsgEl.textContent = msg;
-        }
+        if (state === 'error' && errorMsgEl && msg) errorMsgEl.textContent = msg;
     };
 
     const fetchWeather = async () => {
         if (!loadingEl) return;
-        setState('loading');
+        setWeatherState('loading');
         refreshBtn?.classList.add('opacity-60', 'pointer-events-none');
 
         const controller = new AbortController();
@@ -150,7 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             lastWeather = data.current;
             lastUpdatedDate = new Date();
-            setState('ready');
+            setWeatherState('ready');
             renderWeatherDisplay();
         } catch (err) {
             clearTimeout(timeoutId);
@@ -158,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const msg = lang === 'en'
                 ? 'Unable to reach Open-Meteo API. Please check your internet connection.'
                 : 'Gagal terhubung ke Open-Meteo API. Periksa koneksi internet Anda.';
-            setState('error', msg);
+            setWeatherState('error', msg);
             if (updatedEl) updatedEl.textContent = lang === 'en' ? 'Update failed' : 'Gagal memperbarui';
             renderIcons();
         } finally {
@@ -171,9 +169,165 @@ document.addEventListener('DOMContentLoaded', () => {
     retryBtn?.addEventListener('click', fetchWeather);
     setInterval(fetchWeather, 15 * 60 * 1000);
 
-    // Ikut berubah seketika saat tombol ID/EN ditekan
+    // =====================================================
+    // 3. MODUL JADWAL SHOLAT REAL-TIME (ALADHAN KEMENAG RI)
+    // =====================================================
+    const pLoadingEl = document.getElementById('cw-prayer-loading');
+    const pErrorEl   = document.getElementById('cw-prayer-error');
+    const pErrMsgEl  = document.getElementById('cw-prayer-error-msg');
+    const pGridEl    = document.getElementById('cw-prayer-grid');
+    const pRetryBtn  = document.getElementById('cw-prayer-retry');
+    const hijriEl    = document.getElementById('cw-hijri-date');
+    const nextEl     = document.getElementById('cw-next-prayer');
+
+    let lastPrayerPayload = null;
+
+    const prayerDefs = [
+        { key: 'Imsak',   idName: 'Imsak',   enName: 'Imsak',   ar: 'الإمساك', icon: 'sunrise' },
+        { key: 'Fajr',    idName: 'Subuh',   enName: 'Fajr',    ar: 'الفجر',   icon: 'cloud-sun' },
+        { key: 'Dhuhr',   idName: 'Dzuhur',  enName: 'Dhuhr',   ar: 'الظهر',   icon: 'sun' },
+        { key: 'Asr',     idName: 'Ashar',   enName: 'Asr',     ar: 'العصر',   icon: 'sun-medium' },
+        { key: 'Maghrib', idName: 'Maghrib', enName: 'Maghrib', ar: 'المغرب',  icon: 'sunset' },
+        { key: 'Isha',    idName: 'Isya',    enName: 'Isha',    ar: 'العشاء',  icon: 'moon' },
+    ];
+
+    const getNowMinutesInDesa = () => {
+        const parts = new Intl.DateTimeFormat('en-GB', {
+            timeZone: timezone,
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false,
+        }).formatToParts(new Date());
+        const h = Number(parts.find(p => p.type === 'hour')?.value || 0);
+        const m = Number(parts.find(p => p.type === 'minute')?.value || 0);
+        return h * 60 + m;
+    };
+
+    const parseTimeMinutes = (hhmm) => {
+        const clean = String(hhmm || '').slice(0, 5);
+        const [h, m] = clean.split(':').map(Number);
+        return Number.isFinite(h) && Number.isFinite(m) ? (h * 60 + m) : -1;
+    };
+
+    const setPrayerState = (state, msg = '') => {
+        if (!pLoadingEl || !pErrorEl || !pGridEl) return;
+        pLoadingEl.classList.toggle('hidden', state !== 'loading');
+        pErrorEl.classList.toggle('hidden', state !== 'error');
+        pGridEl.classList.toggle('hidden', state !== 'ready');
+        if (state === 'error' && pErrMsgEl && msg) pErrMsgEl.textContent = msg;
+    };
+
+    const renderPrayerDisplay = () => {
+        if (!lastPrayerPayload || !pGridEl) return;
+        const lang = getLang();
+        const timings = lastPrayerPayload.timings || {};
+        const hijri = lastPrayerPayload.date?.hijri;
+
+        if (hijriEl && hijri) {
+            const monthName = lang === 'en' ? (hijri.month?.en || '') : (hijri.month?.ar || hijri.month?.en || '');
+            hijriEl.textContent = `${hijri.day} ${monthName} ${hijri.year} H`;
+        }
+
+        const nowMins = getNowMinutesInDesa();
+        let nextKey = null;
+        for (const p of prayerDefs) {
+            if (p.key === 'Imsak') continue;
+            const mins = parseTimeMinutes(timings[p.key]);
+            if (mins > nowMins) {
+                nextKey = p.key;
+                break;
+            }
+        }
+        if (!nextKey) nextKey = 'Fajr'; // Jika sudah lewat Isya, berikutnya Subuh besok
+
+        const nextDef = prayerDefs.find(p => p.key === nextKey);
+        const nextTime = String(timings[nextKey] || '--:--').slice(0, 5);
+        if (nextEl && nextDef) {
+            const nextName = lang === 'en' ? nextDef.enName : nextDef.idName;
+            nextEl.textContent = lang === 'en'
+                ? `Next: ${nextName} (${nextTime} ${tzShort})`
+                : `Berikutnya: ${nextName} (${nextTime} ${tzShort})`;
+        }
+
+        pGridEl.innerHTML = prayerDefs.map((p) => {
+            const timeVal = String(timings[p.key] || '--:--').slice(0, 5);
+            const label = lang === 'en' ? p.enName : p.idName;
+            const isNext = p.key === nextKey;
+            const badgeText = lang === 'en' ? 'Next' : 'Berikutnya';
+
+            return `
+                <div class="cw-prayer-item ${isNext ? 'is-next' : ''} rounded-2xl p-3.5 sm:p-4 border transition flex flex-col justify-between gap-2 min-w-0">
+                    <div class="flex items-center justify-between gap-1">
+                        <span class="cw-prayer-icon w-7 h-7 rounded-lg flex items-center justify-center shrink-0">
+                            <i data-lucide="${p.icon}" class="w-4 h-4"></i>
+                        </span>
+                        ${isNext ? `<span class="cw-next-pill text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full">${badgeText}</span>` : ''}
+                    </div>
+                    <div class="text-center py-1">
+                        <div class="font-arabic text-xl sm:text-2xl font-bold leading-snug cw-prayer-ar" lang="ar">${p.ar}</div>
+                        <div class="text-xs font-semibold cw-prayer-name mt-0.5">${label}</div>
+                    </div>
+                    <div class="text-center text-lg sm:text-xl font-extrabold tabular-nums cw-prayer-time pt-1 border-t border-current/10">
+                        ${timeVal} <span class="text-[11px] font-semibold opacity-80">${tzShort}</span>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        renderIcons();
+    };
+
+    const fetchPrayerTimes = async () => {
+        if (!pLoadingEl) return;
+        setPrayerState('loading');
+
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 8000);
+
+        try {
+            // Tanggal hari ini di zona waktu desa (DD-MM-YYYY)
+            const parts = new Intl.DateTimeFormat('en-GB', {
+                timeZone: timezone,
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+            }).formatToParts(new Date());
+            const dd = parts.find(p => p.type === 'day')?.value;
+            const mm = parts.find(p => p.type === 'month')?.value;
+            const yyyy = parts.find(p => p.type === 'year')?.value;
+
+            const url = `https://api.aladhan.com/v1/timings/${dd}-${mm}-${yyyy}?latitude=${encodeURIComponent(latitude)}&longitude=${encodeURIComponent(longitude)}&method=20`;
+            const res = await fetch(url, { signal: controller.signal });
+            clearTimeout(timeoutId);
+
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const json = await res.json();
+            if (!json?.data?.timings?.Fajr) throw new Error('Data jadwal sholat tidak lengkap');
+
+            lastPrayerPayload = json.data;
+            setPrayerState('ready');
+            renderPrayerDisplay();
+        } catch (err) {
+            clearTimeout(timeoutId);
+            const lang = getLang();
+            const msg = lang === 'en'
+                ? 'Unable to load prayer times from AlAdhan API.'
+                : 'Gagal memuat jadwal sholat dari AlAdhan API. Periksa koneksi internet Anda.';
+            setPrayerState('error', msg);
+            if (hijriEl) hijriEl.textContent = '--';
+            if (nextEl) nextEl.textContent = '--';
+            renderIcons();
+        }
+    };
+
+    fetchPrayerTimes();
+    pRetryBtn?.addEventListener('click', fetchPrayerTimes);
+    setInterval(renderPrayerDisplay, 60 * 1000); // Update highlight sholat berikutnya tiap menit
+    setInterval(fetchPrayerTimes, 30 * 60 * 1000); // Sinkronisasi ulang tiap 30 menit
+
     window.addEventListener('eq:langchange', () => {
         updateClock();
         renderWeatherDisplay();
+        renderPrayerDisplay();
     });
 });

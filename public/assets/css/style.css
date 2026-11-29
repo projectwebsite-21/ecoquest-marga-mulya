@@ -706,3 +706,103 @@ body.high-contrast > header.navbar-scrolled {
     main, section { padding: 0 !important; margin: 0 !important; opacity: 1 !important; transform: none !important; }
     .bg-white, .bg-slate-50 { box-shadow: none !important; border-color: #cbd5e1 !important; }
 }
+/* =====================================================
+   JADWAL SHOLAT & FONT ARABIC (MODE TERANG & GELAP)
+   ===================================================== */
+.font-arabic {
+    font-family: 'Amiri', 'Times New Roman', serif !important;
+    direction: rtl;
+    unicode-bidi: isolate;
+}
+
+.cw-prayer-card {
+    box-shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.10);
+}
+
+.cw-prayer-item {
+    background-color: #f8fafc;
+    border-color: rgba(6, 78, 59, 0.12);
+    color: #0f172a;
+}
+.cw-prayer-item:hover {
+    transform: translateY(-2px);
+    border-color: rgba(217, 119, 6, 0.45);
+}
+.cw-prayer-item .cw-prayer-icon {
+    background-color: #ffffff;
+    color: #065f46;
+    border: 1px solid rgba(6, 78, 59, 0.12);
+}
+.cw-prayer-item .cw-prayer-ar {
+    color: #065f46;
+}
+.cw-prayer-item .cw-prayer-name {
+    color: #475569;
+}
+.cw-prayer-item .cw-prayer-time {
+    color: #0f172a;
+}
+
+/* Sorotan Waktu Sholat Berikutnya (Hijau Tua + Aksen Emas) */
+.cw-prayer-item.is-next {
+    background: linear-gradient(135deg, #022c22 0%, #064e3b 65%, #065f46 100%);
+    border-color: #fbbf24;
+    color: #ffffff;
+    box-shadow: 0 10px 24px -8px rgba(6, 78, 59, 0.45);
+}
+.cw-prayer-item.is-next .cw-prayer-icon {
+    background-color: rgba(251, 191, 36, 0.18);
+    border-color: rgba(251, 191, 36, 0.45);
+    color: #fde68a;
+}
+.cw-prayer-item.is-next .cw-next-pill {
+    background-color: #fbbf24;
+    color: #022c22;
+}
+.cw-prayer-item.is-next .cw-prayer-ar {
+    color: #fde68a;
+}
+.cw-prayer-item.is-next .cw-prayer-name {
+    color: #d1fae5;
+}
+.cw-prayer-item.is-next .cw-prayer-time {
+    color: #ffffff;
+}
+
+/* Penyesuaian Mode Kontras Gelap (#1A2238, #2B2D31, #1A3530, #00E2F2) */
+body.high-contrast .cw-prayer-card {
+    background: #2B2D31 !important;
+    border: 1.5px solid #00E2F2 !important;
+}
+body.high-contrast .cw-prayer-item {
+    background: #1A2238 !important;
+    border-color: #64748b !important;
+}
+body.high-contrast .cw-prayer-item .cw-prayer-icon {
+    background: #2B2D31 !important;
+    border-color: #64748b !important;
+    color: #00E2F2 !important;
+}
+body.high-contrast .cw-prayer-item .cw-prayer-ar {
+    color: #fde047 !important;
+}
+body.high-contrast .cw-prayer-item .cw-prayer-name {
+    color: #e2e8f0 !important;
+}
+body.high-contrast .cw-prayer-item .cw-prayer-time {
+    color: #ffffff !important;
+}
+body.high-contrast .cw-prayer-item.is-next {
+    background: #1A3530 !important;
+    background-image: none !important;
+    border: 2px solid #00E2F2 !important;
+    box-shadow: 0 0 18px rgba(0, 226, 242, 0.22) !important;
+}
+body.high-contrast .cw-prayer-item.is-next .cw-prayer-time,
+body.high-contrast .cw-prayer-item.is-next .cw-prayer-icon svg {
+    color: #00E2F2 !important;
+}
+body.high-contrast .cw-prayer-item.is-next .cw-next-pill {
+    background-color: #facc15 !important;
+    color: #1A2238 !important;
+}

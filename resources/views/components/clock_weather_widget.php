@@ -7,13 +7,13 @@ $cwName = $settings['nama_desa'] ?? 'Desa Marga Mulya';
 $cwArea = trim(($settings['kecamatan'] ?? 'Kec. Mauk') . ', ' . ($settings['kabupaten'] ?? 'Kab. Tangerang'), ', ');
 ?>
 <section id="village-live-status"
-         class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10"
+         class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 space-y-5 sm:space-y-6"
          data-lat="<?= Security::e($cwLat) ?>"
          data-lng="<?= Security::e($cwLng) ?>"
          data-timezone="Asia/Jakarta">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 items-stretch">
 
-        <!-- KARTU 1: LIVE CLOCK (HIJAU TUA + AKSEN EMAS) -->
+        <!-- KARTU 1: LIVE CLOCK -->
         <div class="cw-card cw-clock-card t-resize rounded-3xl p-6 sm:p-7 text-white shadow-lg border border-amber-400/30 flex flex-col justify-between gap-5 min-w-0">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5">
@@ -52,7 +52,7 @@ $cwArea = trim(($settings['kecamatan'] ?? 'Kec. Mauk') . ', ' . ($settings['kabu
             </div>
         </div>
 
-        <!-- KARTU 2: LIVE WEATHER (PUTIH GLASSMORPHISM + HIJAU TUA + EMAS) -->
+        <!-- KARTU 2: LIVE WEATHER -->
         <div class="cw-card cw-weather-card t-resize rounded-3xl p-6 sm:p-7 bg-white/90 backdrop-blur-md border border-emerald-900/15 shadow-lg flex flex-col justify-between gap-4 min-w-0">
             <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5 min-w-0">
@@ -71,7 +71,6 @@ $cwArea = trim(($settings['kecamatan'] ?? 'Kec. Mauk') . ', ' . ($settings['kabu
                 </button>
             </div>
 
-            <!-- LOADING STATE (SKELETON SHIMMER) -->
             <div id="cw-weather-loading" class="space-y-4 py-2">
                 <div class="flex items-center justify-between gap-4">
                     <div class="space-y-2 flex-1">
@@ -86,7 +85,6 @@ $cwArea = trim(($settings['kecamatan'] ?? 'Kec. Mauk') . ', ' . ($settings['kabu
                 </div>
             </div>
 
-            <!-- ERROR STATE (JIKA API GAGAL) -->
             <div id="cw-weather-error" class="hidden bg-rose-50 border border-rose-200 rounded-2xl p-4 text-sm text-rose-800 space-y-2.5">
                 <div class="flex items-start gap-2.5">
                     <i data-lucide="alert-circle" class="w-5 h-5 text-rose-600 shrink-0 mt-0.5"></i>
@@ -100,7 +98,6 @@ $cwArea = trim(($settings['kecamatan'] ?? 'Kec. Mauk') . ', ' . ($settings['kabu
                 </button>
             </div>
 
-            <!-- SUCCESS STATE (DATA AKTUAL OPEN-METEO) -->
             <div id="cw-weather-content" class="hidden space-y-4 cw-fade-in">
                 <div class="flex items-center justify-between gap-4">
                     <div>
@@ -142,6 +139,61 @@ $cwArea = trim(($settings['kecamatan'] ?? 'Kec. Mauk') . ', ' . ($settings['kabu
                 <span>Sumber: Open-Meteo API</span>
                 <span id="cw-updated-at">Menunggu pembaruan...</span>
             </div>
+        </div>
+    </div>
+
+    <!-- KARTU 3 (BAWAH CUACA): JADWAL SHOLAT REAL-TIME DENGAN FONT ARABIC -->
+    <div class="cw-card cw-prayer-card t-resize rounded-3xl p-5 sm:p-7 bg-white/95 backdrop-blur-md border border-emerald-900/15 shadow-lg space-y-5 min-w-0">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <span class="w-10 h-10 rounded-xl bg-emerald-900 text-amber-300 flex items-center justify-center shrink-0 shadow-sm">
+                    <i data-lucide="moon-star" class="w-5 h-5"></i>
+                </span>
+                <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-[11px] uppercase tracking-wider font-semibold text-amber-600">Metode Kemenag RI</span>
+                        <span class="font-arabic text-base sm:text-lg font-bold text-emerald-800 leading-none" lang="ar">مواقيت الصلاة</span>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">
+                        Jadwal Sholat Wilayah <?= Security::e($cwName) ?>
+                    </h3>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <span id="cw-hijri-date" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                    Memuat Hijriah...
+                </span>
+                <span id="cw-next-prayer" class="text-xs font-bold px-3 py-1.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
+                    --
+                </span>
+            </div>
+        </div>
+
+        <!-- LOADING STATE JADWAL SHOLAT -->
+        <div id="cw-prayer-loading" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            <?php for ($i = 0; $i < 6; $i++): ?>
+                <div class="skeleton-shimmer h-28 rounded-2xl"></div>
+            <?php endfor; ?>
+        </div>
+
+        <!-- ERROR STATE JADWAL SHOLAT -->
+        <div id="cw-prayer-error" class="hidden bg-rose-50 border border-rose-200 rounded-2xl p-4 text-sm text-rose-800 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="alert-circle" class="w-5 h-5 text-rose-600 shrink-0"></i>
+                <span id="cw-prayer-error-msg">Gagal memuat jadwal sholat real-time dari server.</span>
+            </div>
+            <button id="cw-prayer-retry" type="button" class="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">
+                Coba Lagi
+            </button>
+        </div>
+
+        <!-- GRID 6 WAKTU SHOLAT DENGAN FONT ARABIC -->
+        <div id="cw-prayer-grid" class="hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 cw-fade-in"></div>
+
+        <div class="pt-3 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+            <span>Sumber: AlAdhan API (Metode Kemenag RI)</span>
+            <span>Koordinat: <?= Security::e($cwLat) ?>, <?= Security::e($cwLng) ?> (<?= Security::e($cwArea) ?>)</span>
         </div>
     </div>
 </section>
